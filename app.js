@@ -97,8 +97,8 @@
   (function heroMedia() {
     var video = $('#hero-video'), poster = $('#hero-poster'), hero = $('#s-hero');
     if (!video) return;
-    var HERO_DESKTOP = 'videos/hero-desktop.mp4';
-    var HERO_MOBILE = 'videos/hero-mobile.mp4';
+    var HERO_DESKTOP = 'videos/hero-desktop-v2.mp4';
+    var HERO_MOBILE = 'videos/hero-mobile-v2.mp4';
     var HERO_FALLBACK = 'videos/DEMOREEL_AIROLAX 2026.mp4';
 
     function isMobileHero() {
@@ -162,7 +162,7 @@
     track.innerHTML = '';
     function buildItem(c) {
       if (c.img) {
-        var img = el('img'); img.src = c.img; img.alt = c.name;
+        var img = el('img'); img.src = c.img; img.alt = c.name; if (c.w) { img.width = c.w; img.height = c.h; } img.decoding = 'async';
         img.onerror = function () { var s = el('span', 'client', c.name); if (img.parentNode) img.parentNode.replaceChild(s, img); };
         return img;
       }

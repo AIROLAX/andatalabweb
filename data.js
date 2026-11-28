@@ -5,28 +5,28 @@
 (function () {
   // Shared, language-independent data
   var CLIENTS = [
-    { name: 'Nissan', img: 'logos/1nissan.png' },
-    { name: 'Gobierno de Chapala', img: 'logos/2.png' },
-    { name: 'Museo Descubre', img: 'logos/museo-descubre.png' },
-    { name: 'Edzná', img: 'logos/edzna.png' },
-    { name: 'Gobierno de México', img: 'logos/gobierno-mexico.png' },
-    { name: 'Conjunto Santander', img: 'logos/conjunto-santander-source.png' },
+    { name: 'Nissan', img: 'logos/1nissan.webp', w: 240, h: 200 },
+    { name: 'Gobierno de Chapala', img: 'logos/2.webp', w: 708, h: 200 },
+    { name: 'Museo Descubre', img: 'logos/museo-descubre.webp', w: 440, h: 200 },
+    { name: 'Edzná', img: 'logos/edzna.webp', w: 200, h: 200 },
+    { name: 'Gobierno de México', img: 'logos/gobierno-mexico.webp', w: 200, h: 200 },
+    { name: 'Conjunto Santander', img: 'logos/conjunto-santander-source.webp', w: 650, h: 193 },
   ];
 
   // Per-service shared assets (image), text added per language
   // Background images for process steps (hover preview)
   var PROCESS_IMG = [
     'Imagenes/concepts/rubik-immersive.png', // 01 Concept — immersive brand concept
-    'Imagenes/SHOW CONTROL.jpg',   // 02 Prototype — real-time tests
+    'Imagenes/show-control.webp',   // 02 Prototype — real-time tests
     'PROJECTS/7.jpg',                // 03 Build — staging & systems
     'Imagenes/deliver-04.jpg',       // 04 Deliver — on-site control / pink screen
   ];
 
   var SERVICE_IMG = [
     'Imagenes/MOTION.webp',        // 01 mapping (matches Ajijic work) — PERF: chapala.png era byte-identico a MOTION.png (1.5 MB); WebP = misma imagen, 138 KB. REVERTIR: 'Imagenes/chapala.png'
-    'Imagenes/SHOW CONTROL.jpg',   // 02 real-time (matches TouchScreen work)
-    'Imagenes/AI INSTA.jpg',       // 03 interactive
-    'Imagenes/OHM2.png',             // 04 immersive — laser room install (not used in work grid)
+    'Imagenes/show-control.webp',   // 02 real-time (matches TouchScreen work)
+    'Imagenes/ai-insta.webp',       // 03 interactive
+    'Imagenes/OHM2.webp',             // 04 immersive — laser room install (not used in work grid)
     'Imagenes/concept-immersive.jpg', // 05 AI — poetic AI immersive concept
   ];
 
@@ -68,16 +68,16 @@
   // Per-work shared assets (id, video, poster), text added per language
   var WORK_MEDIA = [
     { id: 'umbral', video: 'immersive-ai-experience/media/hero.mp4?v=2',        poster: 'immersive-ai-experience/img/cover.jpg',   url: 'immersive-ai-experience/' },
-    { id: 'bio',    video: 'PROJECTS/0.mp4',                 poster: 'Imagenes/AI INSTA.jpg',     url: 'biointerface/' },
+    { id: 'bio',    video: 'PROJECTS/0.mp4',                 poster: 'Imagenes/ai-insta.webp',     url: 'biointerface/' },
     { id: 'part',   video: 'videos/export11-lite.mp4',       poster: 'Imagenes/MOTION.webp',      url: 'particle-system/' }, // PERF: WebP 138 KB vs PNG 1.5 MB. REVERTIR: 'Imagenes/MOTION.png'
     { id: 'wavey-runway', video: 'wavey-tiktok-runway-show/media/hero.mp4', poster: 'wavey-tiktok-runway-show/img/hero-poster.jpg', url: 'wavey-tiktok-runway-show/' },
     { id: 'rtg',    video: REAL_TIME_GENERATIVE.video,       poster: REAL_TIME_GENERATIVE.poster, url: 'https://airolax.com/work/biointerface-2.html' },
     { id: 'wavey',  video: INTERACTIVE_INSTALLATIONS_SVC.video, poster: INTERACTIVE_INSTALLATIONS_SVC.poster },
-    { id: 'ohm',   videos: ['videos/ohm-laser-arp.mp4', IMMERSIVE_AV.video], poster: 'Imagenes/OHM2.png', url: 'https://airolax.com/work/ohm-interactive-laser-sculpture.html' },
-    { id: 'tollan', video: 'videos/tollan-inmersivo.mp4',    poster: 'Imagenes/tollan-inmersivo-poster.jpg', url: 'salamastache/' },
+    { id: 'ohm',   videos: ['videos/ohm-laser-arp.mp4', IMMERSIVE_AV.video], poster: 'Imagenes/OHM2.webp', url: 'https://airolax.com/work/ohm-interactive-laser-sculpture.html' },
+    { id: 'tollan', video: 'videos/tollan-inmersivo.mp4',    poster: 'Imagenes/tollan-inmersivo-poster.webp', url: 'salamastache/' },
     { id: 'museo',  video: 'videos/10-lite.mp4',             poster: 'Imagenes/AUDIOVISUAL TECH.webp', url: 'museo-descubre/' },
     { id: 'ajijic', videos: ['PROJECTS/2.mp4', ARCHITECTURAL_MAPPING.video], poster: 'Imagenes/architectural-mapping-poster.jpg', url: 'ajijic-mapping/' },
-    { id: 'touch',  video: 'PROJECTS/1.mp4',                 poster: 'Imagenes/SHOW CONTROL.jpg', url: 'https://airolax.com/work/thermosense.html' },
+    { id: 'touch',  video: 'PROJECTS/1.mp4',                 poster: 'Imagenes/show-control.webp', url: 'https://airolax.com/work/thermosense.html' },
     { id: 'santander', video: 'conjunto-santander-yoga/media/hero.mp4', poster: 'conjunto-santander-yoga/img/hero-poster.jpg', url: 'conjunto-santander-yoga/' },
   ];
 
