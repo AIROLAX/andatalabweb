@@ -76,6 +76,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?andatalab\\.art"
+        }
+      ],
+      "destination": "https://www.andatalab.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/work-1/project-two-medls",
       "destination": "/",
       "permanent": true
