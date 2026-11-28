@@ -68,6 +68,7 @@
   // Per-work shared assets (id, video, poster), text added per language
   var WORK_MEDIA = [
     { id: 'umbral', video: 'immersive-ai-experience/media/hero.mp4?v=2',        poster: 'immersive-ai-experience/img/cover.jpg',   url: 'immersive-ai-experience/' },
+    { id: 'vr',     video: 'vr-development/media/card.mp4', poster: 'vr-development/img/product-3d.webp', url: 'vr-development/' },
     { id: 'bio',    video: 'PROJECTS/0.mp4',                 poster: 'Imagenes/ai-insta.webp',     url: 'biointerface/' },
     { id: 'part',   video: 'videos/export11-lite.mp4',       poster: 'Imagenes/MOTION.webp',      url: 'particle-system/' }, // PERF: WebP 138 KB vs PNG 1.5 MB. REVERTIR: 'Imagenes/MOTION.png'
     { id: 'wavey-runway', video: 'wavey-tiktok-runway-show/media/hero.mp4', poster: 'wavey-tiktok-runway-show/img/hero-poster.jpg', url: 'wavey-tiktok-runway-show/' },
@@ -134,6 +135,7 @@
     servicesAccent: { h: 'Not sure where it fits?', p: "Bring us the space and the ambition. We'll shape the rest.", btn: 'Book a call →' },
     work: merge(WORK_MEDIA, [
       { t: 'Halloween · Plaza Camino al Mar · The Umbral', client: 'TouchDesigner · Orbbec · NVIDIA RTX · Plaza Camino Al Mar, Mazatlán', outcome: 'An immersive experience built as an interactive AI wall. Visitors walk in and become the image.' },
+      { t: 'Farmapiel VR',          client: 'VR Development · Meta Quest 3 · Monterrey & Guadalajara', outcome: 'A hand-tracked virtual reality experience where dermatologists explore products in 3D and build the formula inside the skin.' },
       { t: 'Biointerface',          client: 'Interactive Art Installation · Mexico City', outcome: 'Sensor-driven interactive system — real-time biometric data translated into living digital art.' },
       { t: 'Particle System Art',    client: 'Generative Art Work',                        outcome: 'Bioluminescent fluid dynamics rendered as real-time generative art.' },
       { t: 'WAVEY × TikTok',         client: 'Fashion Runway Visual Experience',           outcome: 'Real-time visuals and LED architecture for a runway show with TikTok México and Trident.' },
@@ -197,6 +199,7 @@
     servicesAccent: { h: '¿No sabes dónde encaja?', p: 'Tráenos el espacio y la ambición. Nosotros damos forma al resto.', btn: 'Agenda una llamada →' },
     work: merge(WORK_MEDIA, [
       { t: 'Halloween · Plaza Camino al Mar · El Umbral', client: 'TouchDesigner · Orbbec · NVIDIA RTX · Plaza Camino Al Mar, Mazatlán', outcome: 'Una experiencia inmersiva hecha como muro interactivo con IA. Quien entra se vuelve la imagen.' },
+      { t: 'Farmapiel VR',                  client: 'Desarrollo de realidad virtual · Meta Quest 3 · Monterrey y Guadalajara', outcome: 'Experiencia de realidad virtual con seguimiento de manos donde dermatólogos exploran productos en 3D y arman la fórmula dentro de la piel.' },
       { t: 'Biointerfaz',                   client: 'Instalación de arte interactivo · Ciudad de México', outcome: 'Sistema interactivo con sensores — datos biométricos en tiempo real traducidos en arte digital vivo.' },
       { t: 'Particle System Art',           client: 'Obra de Arte Generativo',                         outcome: 'Dinámica de fluidos bioluminiscente renderizada como arte generativo en tiempo real.' },
       { t: 'WAVEY × TikTok',                client: 'Experiencia visual de pasarela',                  outcome: 'Visuales en tiempo real y arquitectura LED para un show de pasarela con TikTok México y Trident.' },
