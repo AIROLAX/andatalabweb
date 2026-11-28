@@ -76,14 +76,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "(?:www\\.)?andatalab\\.art"
         }
       ],
-      "destination": "https://www.andatalab.com/:path*",
+      "destination": "https://www.andatalab.com/$1",
       "permanent": true
     },
     {
