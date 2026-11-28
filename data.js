@@ -60,6 +60,11 @@
     poster: 'Imagenes/interactive-service-poster.jpg',
   };
 
+  var VR_SVC = {
+    video: 'vr-development/media/card.mp4',
+    poster: 'vr-development/img/product-3d.webp',
+  };
+
   var MULTI_SCREEN_INSTALL = {
     video: 'videos/multi-screen-installation.mp4',
     poster: 'Imagenes/multi-screen-installation-poster.jpg',
@@ -96,12 +101,12 @@
   var EN = {
     ui: {
       doc_title: 'ANDATA LAB | Immersive Experiences & Projection Mapping',
-      meta_desc: 'ANDATA LAB is an experiential technology studio in Mexico. Immersive experiences, projection mapping, interactive installations and real-time audiovisual systems — worldwide.',
+      meta_desc: 'ANDATA LAB is an experiential technology studio in Mexico. Immersive experiences, projection mapping, interactive installations, VR experiences and real-time audiovisual systems — worldwide.',
       nav_work: 'Work', nav_process: 'Process', nav_dome: 'Dome Studio', nav_hosp: 'Hospitality',
       cta_start: 'Start a project',
       hero_h1a: 'Immersive Experiences,', hero_h1b: 'Engineered.',
-      hero_sub: 'Projection mapping, interactive installations, real-time 3D and immersive audiovisual systems for brands, museums, hospitality and cultural spaces.',
-      hero_caps: 'Projection Mapping / Interactive Installations / Real-Time 3D / Generative & AI Visuals / Immersive Rooms / Spatial Audio / Sensor-Driven Systems',
+      hero_sub: 'Projection mapping, interactive installations, virtual reality, real-time 3D and immersive audiovisual systems for brands, museums, hospitality and cultural spaces.',
+      hero_caps: 'Projection Mapping / Interactive Installations / Virtual Reality (VR) / Real-Time 3D / Generative & AI Visuals / Immersive Rooms / Spatial Audio / Sensor-Driven Systems',
       cta_work: 'View Work',
       scroll: 'Scroll',
       statement_lead: 'We design and build immersive experiences — projection mapping, interactive installations and real-time systems',
@@ -131,6 +136,7 @@
       { n: '02', t: 'Real-Time & Generative Systems', d: 'TouchDesigner and custom engines that generate visuals live — reactive, never the same twice.', get: 'Engine build · generative content · show control', video: REAL_TIME_GENERATIVE.video, videoMobile: REAL_TIME_GENERATIVE.videoMobile, poster: REAL_TIME_GENERATIVE.poster },
       { n: '03', t: 'Interactive Installations', d: 'Sensor- and motion-driven environments where the audience becomes part of the artwork.', get: 'Interaction design · sensor systems · real-time behavior', video: INTERACTIVE_INSTALLATIONS_SVC.video, videoMobile: INTERACTIVE_INSTALLATIONS_SVC.videoMobile, poster: INTERACTIVE_INSTALLATIONS_SVC.poster },
       { n: '04', t: 'Immersive Audiovisual Environments', d: 'Full-room experiences uniting projection, spatial sound and lighting into one narrative.', get: 'Experiential direction · media integration · spatial audio', video: IMMERSIVE_AV.video, videoMobile: IMMERSIVE_AV.videoMobile, poster: IMMERSIVE_AV.poster },
+      { n: '05', t: 'Virtual Reality & VR Development', d: 'Hand-tracked VR and mixed reality for training, product launches and events — people learn by doing, inside the experience.', get: 'Meta Quest apps · 3D & interaction · voice & sound · <a href="vr-development/">See Farmapiel VR →</a>', video: VR_SVC.video, poster: VR_SVC.poster },
     ],
     servicesAccent: { h: 'Not sure where it fits?', p: "Bring us the space and the ambition. We'll shape the rest.", btn: 'Book a call →' },
     work: merge(WORK_MEDIA, [
@@ -160,12 +166,12 @@
   var ES = {
     ui: {
       doc_title: 'ANDATA LAB | Experiencias inmersivas y projection mapping',
-      meta_desc: 'ANDATA LAB es un estudio de tecnología experiencial en México. Experiencias inmersivas, projection mapping, instalaciones interactivas y sistemas audiovisuales en tiempo real.',
+      meta_desc: 'ANDATA LAB es un estudio de tecnología experiencial en México. Experiencias inmersivas, projection mapping, instalaciones interactivas, realidad virtual y sistemas audiovisuales en tiempo real.',
       nav_work: 'Proyectos', nav_process: 'Proceso', nav_dome: 'Dome Studio', nav_hosp: 'Hospitality',
       cta_start: 'Inicia un proyecto',
       hero_h1a: 'Experiencias inmersivas,', hero_h1b: 'con ingeniería.',
-      hero_sub: 'Projection mapping, instalaciones interactivas, 3D en tiempo real y sistemas audiovisuales inmersivos para marcas, museos, hospitality y espacios culturales.',
-      hero_caps: 'Projection Mapping / Instalaciones interactivas / 3D en tiempo real / Visuales generativos e IA / Salas inmersivas / Audio espacial / Sistemas con sensores',
+      hero_sub: 'Projection mapping, instalaciones interactivas, realidad virtual, 3D en tiempo real y sistemas audiovisuales inmersivos para marcas, museos, hospitality y espacios culturales.',
+      hero_caps: 'Projection Mapping / Instalaciones interactivas / Realidad virtual (VR) / 3D en tiempo real / Visuales generativos e IA / Salas inmersivas / Audio espacial / Sistemas con sensores',
       cta_work: 'Ver proyectos',
       scroll: 'Desliza',
       statement_lead: 'Diseñamos y construimos experiencias inmersivas — projection mapping, instalaciones interactivas y sistemas en tiempo real',
@@ -195,6 +201,7 @@
       { n: '02', t: 'Sistemas Generativos y en Tiempo Real', d: 'TouchDesigner y motores a medida que generan visuales en vivo — reactivos, nunca iguales dos veces.', get: 'Desarrollo de motor · contenido generativo · show control', video: REAL_TIME_GENERATIVE.video, videoMobile: REAL_TIME_GENERATIVE.videoMobile, poster: REAL_TIME_GENERATIVE.poster },
       { n: '03', t: 'Instalaciones Interactivas', d: 'Entornos accionados por sensores y movimiento donde la audiencia se vuelve parte de la obra.', get: 'Diseño de interacción · sistemas de sensores · comportamiento en tiempo real', video: INTERACTIVE_INSTALLATIONS_SVC.video, videoMobile: INTERACTIVE_INSTALLATIONS_SVC.videoMobile, poster: INTERACTIVE_INSTALLATIONS_SVC.poster },
       { n: '04', t: 'Entornos Audiovisuales Inmersivos', d: 'Experiencias de sala completa que unen proyección, sonido espacial e iluminación en una sola narrativa.', get: 'Dirección experiencial · integración de medios · audio espacial', video: IMMERSIVE_AV.video, videoMobile: IMMERSIVE_AV.videoMobile, poster: IMMERSIVE_AV.poster },
+      { n: '05', t: 'Realidad Virtual y Desarrollo VR', d: 'VR y realidad mixta con seguimiento de manos para capacitación, lanzamientos y eventos — la gente aprende haciendo, dentro de la experiencia.', get: 'Apps para Meta Quest · 3D e interacción · voz y sonido · <a href="vr-development/">Ver Farmapiel VR →</a>', video: VR_SVC.video, poster: VR_SVC.poster },
     ],
     servicesAccent: { h: '¿No sabes dónde encaja?', p: 'Tráenos el espacio y la ambición. Nosotros damos forma al resto.', btn: 'Agenda una llamada →' },
     work: merge(WORK_MEDIA, [
