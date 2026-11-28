@@ -1,0 +1,13 @@
+# Internal notes and tooling: never publish
+*.md
+**/*.md
+**/LEEME.txt
+**/README.txt
+package.json
+package-lock.json
+scripts/
+Claude outputs/
+_thumb_check/
+MODELO3D/
+*.ps1
+*.pdf
