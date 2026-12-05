@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script>if(!location.pathname.endsWith('/'))location.replace(location.pathname+'/'+location.search+location.hash);</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow">
+<title>Museo Descubre: caso de estudio paso a paso | Andata Lab</title>
+<meta name="description" content="Cómo diseñamos museos interactivos e inmersivos: concepto, narrativa, recorrido, experiencias, producción e instalación. Caso de estudio: Museo Descubre, Aguascalientes.">
+<link rel="canonical" href="https://www.andatalab.com/museos/descubre/">
+<link rel="icon" type="image/png" href="../../Imagenes/logo-mark.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andata Lab">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Museos que se recorren con el cuerpo | Andata Lab">
+<meta property="og:description" content="Concepto, narrativa y tecnología para museos interactivos. Así trabajamos, paso a paso, con proyectos reales.">
+<meta property="og:url" content="https://www.andatalab.com/museos/descubre/">
+<meta property="og:image" content="https://www.andatalab.com/museos/media/og-descubre.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  img,video{ -webkit-user-drag:none; user-drag:none; }
+  :root{ --maxw:1180px; --pad:clamp(20px,4vw,48px); --nav-h:64px; --ease:cubic-bezier(.16,1,.3,1); }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html,body{ margin:0; background:var(--bg); }
+  body{ color:var(--ink); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+  img,video{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:rgba(60,220,255,.22); }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--pad); }
+
+  /* Nav */
+  header.nav{ position:fixed; inset:0 0 auto 0; z-index:60; height:var(--nav-h); display:flex; align-items:center; gap:22px; padding:0 var(--pad);
+    background:rgba(255,255,255,.84); border-bottom:1px solid var(--hair-2); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2); }
+  .brand{ display:flex; align-items:center; gap:9px; font-size:14px; font-weight:600; letter-spacing:.04em; }
+  .brand-mark{ width:22px; height:22px; object-fit:contain; }
+  .nav-links{ display:flex; gap:24px; margin-left:auto; align-items:center; }
+  .nav-links a{ font-size:14px; color:var(--ink-2); transition:color .3s; white-space:nowrap; }
+  .nav-links a:hover,.nav-links a.is-here{ color:var(--ink); }
+  .nav-links a.nav-cta{ font-size:13.5px; font-weight:600; padding:8px 16px; border-radius:999px; border:1px solid var(--ink); background:var(--ink); color:#fff; }
+  @media (max-width:760px){ .nav-links a:not(.nav-cta):not(.is-here){ display:none; } }
+
+  .eyebrow{ display:inline-flex; align-items:center; gap:9px; font-size:var(--fs-label); letter-spacing:var(--tr-label); text-transform:uppercase; font-weight:600; color:var(--ink-3); }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:999px; background:var(--spectrum); box-shadow:0 0 8px rgba(60,220,255,.5); }
+  .on-dark .eyebrow{ color:rgba(255,255,255,.6); }
+
+  /* Hero */
+  .hero{ padding:calc(var(--nav-h) + clamp(56px,11vh,112px)) 0 clamp(36px,6vh,64px); }
+  .hero h1{ font-size:clamp(2.7rem,7.4vw,5.6rem); font-weight:800; letter-spacing:-.045em; line-height:1; margin:18px 0 0; max-width:900px; text-wrap:balance; }
+  .hero-sub{ font-size:var(--fs-lead); color:var(--ink-2); line-height:1.6; margin:22px 0 0; max-width:640px; }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .pill{ font-size:15px; font-weight:600; padding:14px 26px; border-radius:999px; display:inline-flex; align-items:center; gap:8px; transition:transform .25s, box-shadow .25s, background .25s; }
+  .pill--dark{ background:var(--ink); color:#fff; }
+  .pill--line{ border:1px solid var(--hair); color:var(--ink); }
+  .pill:hover{ transform:translateY(-2px); box-shadow:var(--shadow-lift); }
+  .hero-media{ position:relative; margin-top:clamp(36px,5vw,60px); border-radius:var(--r-xl); overflow:hidden; background:#000; aspect-ratio:16/8; box-shadow:var(--shadow-lift); }
+  .hero-media video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero-media .tagline{ position:absolute; left:22px; bottom:18px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.8); font-weight:600; }
+
+  /* Sections */
+  section.block{ padding:clamp(56px,9vh,110px) 0; }
+  .sec-title{ font-size:clamp(1.8rem,3.8vw,2.8rem); font-weight:700; letter-spacing:-.035em; line-height:1.08; margin:14px 0 0; text-wrap:balance; max-width:820px; }
+  .sec-lead{ font-size:1.08rem; line-height:1.7; color:var(--ink-2); margin:18px 0 0; max-width:680px; }
+
+  /* Method */
+  .method{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:clamp(32px,4vw,52px); background:var(--hair-2); border:1px solid var(--hair-2); border-radius:var(--r-lg); overflow:hidden; }
+  @media (max-width:900px){ .method{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .method{ grid-template-columns:1fr; } }
+  .m-step{ background:var(--bg); padding:28px 26px 30px; transition:background .3s; }
+  .m-step:hover{ background:var(--surface); }
+  .m-n{ font-size:13px; font-weight:700; letter-spacing:.12em; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+  .m-step h3{ font-size:1.15rem; font-weight:650; letter-spacing:-.02em; margin:14px 0 8px; }
+  .m-step p{ font-size:.95rem; line-height:1.6; color:var(--ink-2); margin:0; }
+
+  /* Case header (dark) */
+  .case-head{ position:relative; background:#060608; color:#fff; overflow:hidden; }
+  .case-bg{ position:absolute; inset:0; }
+  .case-bg img{ width:100%; height:100%; object-fit:cover; opacity:.55; }
+  .case-bg::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,6,8,.35) 0%,rgba(6,6,8,.55) 45%,#060608 100%); }
+  .case-inner{ position:relative; padding:clamp(110px,18vh,190px) 0 clamp(44px,7vh,72px); }
+  .case-no{ font-size:13px; font-weight:700; letter-spacing:.2em; color:rgba(255,255,255,.6); }
+  .case-head h2{ font-size:clamp(2.4rem,6vw,4.6rem); font-weight:800; letter-spacing:-.045em; line-height:1; margin:14px 0 0; }
+  .case-head .lead{ font-size:var(--fs-lead); line-height:1.6; color:rgba(255,255,255,.78); margin:20px 0 0; max-width:700px; }
+  .case-meta{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1px; margin-top:clamp(32px,4vw,48px); background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.12); border-radius:var(--r-lg); overflow:hidden; }
+  .case-meta div{ background:rgba(10,10,12,.82); padding:18px 20px; backdrop-filter:blur(8px); }
+  .case-meta dt{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.5); margin:0 0 6px; }
+  .case-meta dd{ margin:0; font-size:14.5px; font-weight:600; line-height:1.4; }
+  .credit-line{ position:relative; font-size:11px; color:rgba(255,255,255,.4); padding-bottom:18px; }
+
+  /* Steps inside the case */
+  .step{ padding:clamp(56px,9vh,104px) 0; border-top:1px solid var(--hair-2); }
+  .step:first-of-type{ border-top:0; }
+  .step-grid{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(28px,5vw,72px); align-items:start; }
+  @media (max-width:860px){ .step-grid{ grid-template-columns:1fr; } }
+  .step-tag{ display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); }
+  .step-tag b{ display:inline-grid; place-items:center; width:30px; height:30px; border-radius:999px; background:var(--ink); color:#fff; font-size:12px; letter-spacing:0; }
+  .step h3{ font-size:clamp(1.6rem,3.2vw,2.3rem); font-weight:700; letter-spacing:-.035em; line-height:1.1; margin:16px 0 0; text-wrap:balance; }
+  .prose p{ font-size:1.04rem; line-height:1.72; color:var(--ink-2); margin:16px 0 0; }
+  .prose p strong{ color:var(--ink); font-weight:600; }
+  .note{ margin-top:22px; padding:16px 18px; border-radius:var(--r-md); background:var(--surface); font-size:.93rem; line-height:1.6; color:var(--ink-2); }
+  .note b{ color:var(--ink); }
+
+  /* Plates */
+  .plates{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:560px){ .plates{ grid-template-columns:1fr; } }
+  .plate{ margin:0; border-radius:var(--r-lg); overflow:hidden; background:var(--surface); border:1px solid var(--hair-2); box-shadow:var(--shadow-card); }
+  .plate img{ width:100%; height:auto; }
+  .plate figcaption{ padding:12px 16px; font-size:12.5px; color:var(--ink-2); border-top:1px solid var(--hair-2); }
+  .plate--wide{ grid-column:1/-1; }
+
+  /* Zones */
+  .zones{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:24px; }
+  @media (max-width:560px){ .zones{ grid-template-columns:repeat(2,1fr); } }
+  .zone{ padding:14px 14px; border-radius:var(--r-md); background:var(--surface); font-size:14px; font-weight:600; letter-spacing:-.01em; }
+  .zone--ohm{ background:var(--ink); color:#fff; }
+
+  /* Experience cards */
+  .exp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:clamp(28px,4vw,44px); }
+  @media (max-width:900px){ .exp-grid{ grid-template-columns:1fr; } }
+  .exp{ border-radius:var(--r-lg); overflow:hidden; background:var(--bg); border:1px solid var(--hair-2); box-shadow:var(--shadow-card); display:flex; flex-direction:column; transition:transform .35s var(--ease), box-shadow .35s; }
+  .exp:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lift); }
+  .exp img{ width:100%; aspect-ratio:1/1; object-fit:cover; object-position:top; background:#000; }
+  .exp-body{ padding:20px 22px 24px; }
+  .exp-body h4{ font-size:1.15rem; font-weight:650; letter-spacing:-.02em; margin:0 0 14px; }
+  .exp-body dl{ margin:0; display:grid; gap:12px; }
+  .exp-body dt{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); font-weight:600; margin:0 0 3px; }
+  .exp-body dd{ margin:0; font-size:.94rem; line-height:1.55; color:var(--ink-2); }
+
+  /* Media frames */
+  .frame{ position:relative; border-radius:var(--r-lg); overflow:hidden; background:#000; box-shadow:var(--shadow-card); }
+  .frame video,.frame img{ width:100%; height:100%; object-fit:cover; }
+  .frame--tall{ aspect-ratio:9/14; max-width:420px; margin-left:auto; }
+  .frame figcaption,.frame .cap{ position:absolute; left:14px; bottom:12px; font-size:11.5px; font-weight:600; letter-spacing:.08em; color:rgba(255,255,255,.85); text-transform:uppercase; text-shadow:0 1px 8px rgba(0,0,0,.6); }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .tag{ padding:9px 16px; border-radius:999px; font-size:13.5px; font-weight:500; background:var(--surface); border:1px solid var(--hair-2); }
+
+  /* Timeline */
+  .phases{ display:grid; gap:10px; }
+  .phase{ display:grid; grid-template-columns:110px 1fr; gap:18px; padding:18px 20px; border-radius:var(--r-md); background:var(--surface); }
+  .phase-when{ font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); padding-top:3px; }
+  .phase h4{ font-size:1rem; font-weight:650; margin:0 0 4px; letter-spacing:-.01em; }
+  .phase p{ font-size:.92rem; line-height:1.55; color:var(--ink-2); margin:0; }
+  @media (max-width:520px){ .phase{ grid-template-columns:1fr; gap:6px; } }
+
+  /* Result gallery */
+  .result{ background:#060608; color:#fff; padding:clamp(64px,10vh,120px) 0; }
+  .result .sec-title{ color:#fff; }
+  .result .sec-lead{ color:rgba(255,255,255,.7); }
+  .gallery{ display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:clamp(120px,15vw,200px); gap:12px; margin-top:clamp(32px,4vw,52px); }
+  .g{ position:relative; border-radius:var(--r-md); overflow:hidden; background:#111; }
+  .g img,.g video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease); }
+  .g:hover img,.g:hover video{ transform:scale(1.04); }
+  .g .cap{ position:absolute; left:12px; bottom:10px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.88); text-shadow:0 1px 8px rgba(0,0,0,.7); }
+  .g1{ grid-column:span 4; grid-row:span 2; } .g2{ grid-column:span 2; grid-row:span 2; }
+  .g3{ grid-column:span 2; } .g4{ grid-column:span 2; } .g5{ grid-column:span 2; }
+  .g6{ grid-column:span 3; grid-row:span 2; } .g7{ grid-column:span 3; grid-row:span 2; }
+  @media (max-width:760px){ .gallery{ grid-template-columns:repeat(2,1fr); grid-auto-rows:150px; } .g1,.g6,.g7{ grid-column:span 2; } .g2{ grid-column:span 2; } .g3,.g4,.g5{ grid-column:span 1; } .g5{ grid-column:span 2; } }
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:clamp(36px,5vw,56px); background:rgba(255,255,255,.12); border-radius:var(--r-lg); overflow:hidden; border:1px solid rgba(255,255,255,.12); }
+  @media (max-width:700px){ .stats{ grid-template-columns:1fr; } }
+  .stat{ background:#0b0b0e; padding:28px 26px; }
+  .stat .big{ font-size:clamp(2.2rem,4.4vw,3.2rem); font-weight:800; letter-spacing:-.04em; line-height:1; }
+  .stat .cap{ margin-top:10px; font-size:14px; color:rgba(255,255,255,.65); line-height:1.5; }
+
+  /* Bridge + CTA */
+  .bridge{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:clamp(28px,4vw,44px); }
+  @media (max-width:900px){ .bridge{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .bridge{ grid-template-columns:1fr; } }
+  .deliv{ padding:22px 22px 24px; border-radius:var(--r-lg); border:1px solid var(--hair-2); }
+  .deliv b{ display:block; font-size:1rem; letter-spacing:-.01em; margin-bottom:6px; }
+  .deliv span{ font-size:.92rem; line-height:1.55; color:var(--ink-2); }
+  .cta-panel{ border-radius:var(--r-xl); padding:clamp(40px,6vw,76px); background:var(--ink); color:#fff; text-align:center; box-shadow:var(--shadow-lift); }
+  .cta-panel h2{ font-size:clamp(1.8rem,3.8vw,2.8rem); font-weight:700; letter-spacing:-.035em; margin:0 auto; max-width:760px; text-wrap:balance; }
+  .cta-panel p{ color:rgba(255,255,255,.7); font-size:1.05rem; margin:16px auto 0; max-width:540px; line-height:1.6; }
+  .cta-panel .pill{ background:#fff; color:#111; margin-top:28px; }
+
+  footer.foot{ border-top:1px solid var(--hair-2); padding:40px 0; }
+  .foot-inner{ display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-3); }
+  .foot-inner a{ color:var(--ink-2); }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; } html{ scroll-behavior:auto; } }
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body data-brand="andata">
+
+<header class="nav">
+  <a class="brand" href="../../" aria-label="Andata Lab"><img class="brand-mark" src="../../Imagenes/logo-mark.png" width="22" height="22" alt="">Andata&nbsp;Lab<span>*</span></a>
+  <nav class="nav-links">
+    <a href="../../#work">Proyectos</a>
+    <a class="is-here" href="../">Museos</a>
+    <a href="#metodo">Método</a>
+    <a class="nav-cta" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo">Escríbenos</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Museos y patrimonio · Andata Lab</span>
+        <h1>Museos que se recorren con el cuerpo.</h1>
+        <p class="hero-sub">Diseñamos el concepto, el recorrido y la tecnología para que un museo se viva y no solo se mire. Aquí te mostramos cómo trabajamos, paso a paso, con proyectos reales.</p>
+        <div class="hero-actions">
+          <a class="pill pill--dark" href="#metodo">Ver el método ↓</a>
+          <a class="pill pill--line" href="#caso-descubre">Caso: Museo Descubre</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <video data-lazy autoplay muted loop playsinline preload="none" poster="../media/descubre-sala.jpg"><source data-src="../media/descubre-sala.mp4" type="video/mp4"></video>
+        <span class="tagline">Museo Descubre · Aguascalientes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="block" id="metodo" style="padding-top:clamp(24px,4vh,48px)">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Nuestro método</span>
+        <h2 class="sec-title">Seis pasos, del primer recorrido a la apertura.</h2>
+        <p class="sec-lead">Un museo inmersivo no empieza con pantallas: empieza con una historia. La tecnología llega al final, para que esa historia se pueda tocar.</p>
+      </div>
+      <div class="method reveal">
+        <div class="m-step"><span class="m-n">01</span><h3>Escuchar</h3><p>Recorremos el espacio y conocemos la colección, el público y lo que el museo necesita lograr.</p></div>
+        <div class="m-step"><span class="m-n">02</span><h3>Concepto y narrativa</h3><p>Definimos la idea central y la historia que une todas las salas, capítulo por capítulo.</p></div>
+        <div class="m-step"><span class="m-n">03</span><h3>Recorrido</h3><p>Ordenamos el espacio: por dónde se entra, qué se siente en cada sala y dónde termina la visita.</p></div>
+        <div class="m-step"><span class="m-n">04</span><h3>Diseño de experiencias</h3><p>Cada momento se diseña con dos preguntas: qué vive el visitante y qué tecnología lo hace posible.</p></div>
+        <div class="m-step"><span class="m-n">05</span><h3>Producción</h3><p>Contenidos, software, sensores, proyección y sonido, probados en estudio antes de llegar a sala.</p></div>
+        <div class="m-step"><span class="m-n">06</span><h3>Instalación y pruebas</h3><p>Montamos, calibramos y probamos con público real para que funcione todos los días.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE 01 HEADER -->
+  <section class="case-head on-dark" id="caso-descubre">
+    <div class="case-bg"><img src="../media/museo-aerea.webp" alt="Vista aérea del Museo Descubre en Aguascalientes" loading="lazy"></div>
+    <div class="wrap case-inner reveal">
+      <span class="case-no">CASO 01</span>
+      <h2>Museo Descubre</h2>
+      <p class="lead">Renovación del museo interactivo de ciencia y tecnología de Aguascalientes: salas temáticas alrededor de una instalación central de luz, y experiencias que se activan con el tacto y el movimiento.</p>
+      <dl class="case-meta">
+        <div><dt>Cliente</dt><dd>Museo Descubre · Gobierno de Aguascalientes</dd></div>
+        <div><dt>Aliados</dt><dd>Nissan · IPG Mediabrands</dd></div>
+        <div><dt>Nuestro rol</dt><dd>Dirección creativa · Gestión del proyecto · Arte interactivo</dd></div>
+        <div><dt>Año</dt><dd>2019–2020</dd></div>
+        <div><dt>Del concepto a la apertura</dt><dd>Abril a agosto</dd></div>
+      </dl>
+    </div>
+    <div class="wrap credit-line">Foto aérea: CONAHCYT · CC BY 4.0 · Wikimedia Commons</div>
+  </section>
+
+  <!-- STEPS -->
+  <div class="wrap">
+
+    <!-- El reto -->
+    <section class="step">
+      <div class="step-grid reveal">
+        <div><span class="step-tag"><b>·</b>El reto</span><h3>Renovar un museo querido sin perder lo que lo hace especial.</h3></div>
+        <div class="prose">
+          <p>Descubre es un museo de ciencia con años de historia, visitado por familias y escuelas. La renovación tenía que hacerlo más actual y más emocionante, <strong>sin perder su esencia: aprender jugando</strong>.</p>
+          <p>Además había que integrar a los aliados, Nissan e IPG Mediabrands, como parte de la experiencia, y lograr que todo funcionara con la operación diaria de un museo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Escuchar -->
+    <section class="step">
+      <div class="step-grid reveal">
+        <div><span class="step-tag"><b>01</b>Escuchar</span><h3>Una pregunta guía: ¿cómo se toca la ciencia?</h3></div>
+        <div class="prose">
+          <p>Partimos de lo que ya existía: el edificio, los temas de ciencia del museo y lo que cada aliado quería comunicar. Con eso definimos la pregunta que ordenó todo el proyecto: <strong>que el visitante no lea sobre un fenómeno, sino que lo active, lo transforme y juegue con él.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Concepto -->
+    <section class="step">
+      <div class="step-grid reveal">
+        <div>
+          <span class="step-tag"><b>02</b>Concepto y narrativa</span>
+          <h3>Un corazón de luz y la ciencia girando a su alrededor.</h3>
+          <div class="prose">
+            <p>La idea central fue <strong>OHM</strong>: una instalación de haces de luz que responde a las manos del visitante. Alrededor de OHM se organizan las salas temáticas, para que el recorrido tenga un centro y una lógica clara.</p>
+          </div>
+        </div>
+        <div class="plates">
+          <figure class="plate"><img src="../media/concept-overview.webp" alt="Diagrama del concepto: salas temáticas alrededor de OHM" loading="lazy"><figcaption>Concepto: las zonas alrededor de OHM.</figcaption></figure>
+          <figure class="plate"><img src="../media/creative-direction.webp" alt="Render de la propuesta inicial con OHM al centro" loading="lazy"><figcaption>Propuesta inicial: tecnología y educación.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Recorrido -->
+    <section class="step">
+      <div class="step-grid reveal">
+        <div>
+          <span class="step-tag"><b>03</b>Recorrido</span>
+          <h3>Ocho zonas, un solo recorrido.</h3>
+          <div class="prose"><p>Cada sala une un tema de ciencia con una experiencia práctica. El plano asegura que el visitante pase por todas y vuelva siempre a OHM.</p></div>
+          <div class="zones">
+            <div class="zone zone--ohm">OHM</div><div class="zone">Espacio</div><div class="zone">Tierra</div><div class="zone">Biología</div>
+            <div class="zone">Física</div><div class="zone">Tecnología</div><div class="zone">Sala de Cine</div><div class="zone">Sala Nissan</div>
+          </div>
+        </div>
+        <div class="plates">
+          <figure class="plate"><img src="../media/floorplan.webp" alt="Plano del museo con salas alrededor de OHM" loading="lazy"><figcaption>Plano: salas temáticas alrededor de OHM.</figcaption></figure>
+          <figure class="plate"><img src="../media/zones-diagram.webp" alt="Diagrama de salas del Museo Descubre" loading="lazy"><figcaption>Distribución, sala por sala.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Experiencias -->
+    <section class="step">
+      <div class="reveal">
+        <span class="step-tag"><b>04</b>Diseño de experiencias</span>
+        <h3>Cada experiencia, en una ficha.</h3>
+        <p class="sec-lead">Antes de producir, cada momento se describe en una ficha simple: qué vive el visitante y cómo funciona. Así el museo aprueba ideas claras, no promesas.</p>
+      </div>
+      <div class="exp-grid reveal">
+        <article class="exp">
+          <img src="../media/exp-happy-cloud.webp" alt="Happy Cloud Future: muro inmersivo de cielo" loading="lazy">
+          <div class="exp-body"><h4>Happy Cloud Future</h4><dl>
+            <div><dt>Qué vive el visitante</dt><dd>Se sienta bajo un cielo que cambia de color con su tacto y con el sonido.</dd></div>
+            <div><dt>Cómo funciona</dt><dd>Muro inmersivo con sensores, sonido e iluminación.</dd></div></dl></div>
+        </article>
+        <article class="exp">
+          <img src="../media/exp-colours-of-life.webp" alt="Colours of Life: muro con sensores táctiles" loading="lazy">
+          <div class="exp-body"><h4>Colours of Life</h4><dl>
+            <div><dt>Qué vive el visitante</dt><dd>Toca el muro y despierta colores que juegan con la memoria y la emoción.</dd></div>
+            <div><dt>Cómo funciona</dt><dd>Muro con sensores táctiles y gráficos en tiempo real.</dd></div></dl></div>
+        </article>
+        <article class="exp">
+          <img src="../media/exp-transcenders.webp" alt="The Game of Transcenders: pantalla activada con la mano" loading="lazy">
+          <div class="exp-body"><h4>The Game of Transcenders</h4><dl>
+            <div><dt>Qué vive el visitante</dt><dd>Pone la mano y la pantalla responde con gráficas 3D y datos reales.</dd></div>
+            <div><dt>Cómo funciona</dt><dd>Sensor de mano, pantalla y datos en vivo compartidos por IPG Mediabrands.</dd></div></dl></div>
+        </article>
+      </div>
+      <p class="note reveal"><b>Arte conceptual de la propuesta.</b> Estas fichas son las que el museo revisó y aprobó antes de producir. Las fotos de lo construido están más abajo.</p>
+    </section>
+
+    <!-- 05 Produccion -->
+    <section class="step">
+      <div class="step-grid reveal">
+        <div>
+          <span class="step-tag"><b>05</b>Producción</span>
+          <h3>Hecho a la medida, probado antes de llegar a sala.</h3>
+          <div class="prose">
+            <p>Desarrollamos los contenidos en tiempo real, la electrónica y el software de cada pieza. OHM, por ejemplo, es una instalación de haces de luz pensada para que el visitante la explore con las manos.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Projection mapping</span><span class="tag">Seguimiento de movimiento</span><span class="tag">Sensores táctiles</span>
+            <span class="tag">TouchDesigner</span><span class="tag">Unity</span><span class="tag">Arduino</span><span class="tag">Gráficos en tiempo real</span>
+          </div>
+        </div>
+        <figure class="frame frame--tall" style="margin:0 0 0 auto">
+          <video data-lazy autoplay muted loop playsinline preload="none" poster="../media/ohm-manos.jpg"><source data-src="../media/ohm-manos.mp4" type="video/mp4"></video>
+          <figcaption>OHM · visitantes interactuando</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 Instalacion -->
+    <section class="step">
+      <div class="step-grid reveal">
+        <div>
+          <span class="step-tag"><b>06</b>Instalación y pruebas</span>
+          <h3>Cinco meses, del concepto a la apertura.</h3>
+          <div class="prose"><p>Las etapas se traslapan a propósito: mientras se diseña una sala, otra ya está en producción. Al final, todo se prueba con público real antes de abrir.</p></div>
+        </div>
+        <div class="phases">
+          <div class="phase"><span class="phase-when">Abril</span><div><h4>Conceptualización</h4><p>Narrativa, zonas y cómo cada exhibición enseña a través de la interacción.</p></div></div>
+          <div class="phase"><span class="phase-when">Abr – May</span><div><h4>Diseño de exhibiciones</h4><p>Cada sala y cada momento interactivo, de OHM a los muros con sensores.</p></div></div>
+          <div class="phase"><span class="phase-when">May – Jun</span><div><h4>Producción de hardware</h4><p>Sensores, pantallas y electrónica a medida.</p></div></div>
+          <div class="phase"><span class="phase-when">May – Jul</span><div><h4>Preparación e instalación</h4><p>Montaje en sitio, calibrado a la arquitectura y la luz del museo.</p></div></div>
+          <div class="phase"><span class="phase-when">Agosto</span><div><h4>Pruebas y apertura</h4><p>Pruebas con visitantes y ajustes para la operación diaria.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RESULT -->
+  <section class="result on-dark">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>El resultado</span>
+        <h2 class="sec-title">En sala, con visitantes.</h2>
+        <p class="sec-lead">Lo que se diseñó en papel, funcionando en el museo.</p>
+      </div>
+      <div class="gallery reveal">
+        <div class="g g1"><video data-lazy autoplay muted loop playsinline preload="none" poster="../media/ohm-sala.jpg"><source data-src="../media/ohm-sala.mp4" type="video/mp4"></video><span class="cap">OHM · visitantes en sala</span></div>
+        <div class="g g2"><video data-lazy autoplay muted loop playsinline preload="none" poster="../media/ohm-laser.jpg"><source data-src="../media/ohm-laser.mp4" type="video/mp4"></video><span class="cap">OHM</span></div>
+        <div class="g g3"><img src="../media/esfera-plasma.webp" alt="Visitantes con la esfera de plasma" loading="lazy"><span class="cap">Física</span></div>
+        <div class="g g4"><img src="../media/estacion-tablet.webp" alt="Estación interactiva con tablet" loading="lazy"><span class="cap">Estación con tablet</span></div>
+        <div class="g g5"><img src="../media/galeria-nissan.webp" alt="Galería de la Sala Nissan" loading="lazy"><span class="cap">Sala Nissan</span></div>
+        <div class="g g6"><img src="../media/muro-interactivo.webp" alt="Visitantes frente al muro interactivo de gran formato" loading="lazy"><span class="cap">Muro interactivo</span></div>
+        <div class="g g7"><video data-lazy autoplay muted loop playsinline preload="none" poster="../media/ohm-final.jpg"><source data-src="../media/ohm-final.mp4" type="video/mp4"></video><span class="cap">OHM · haces de luz</span></div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="big">8</div><div class="cap">zonas temáticas alrededor de OHM</div></div>
+        <div class="stat"><div class="big">3</div><div class="cap">experiencias insignia activadas con sensores</div></div>
+        <div class="stat"><div class="big">5 meses</div><div class="cap">del concepto a la apertura</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section class="block">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot"></span>Para tu museo</span>
+        <h2 class="sec-title">El mismo método sirve para cualquier historia.</h2>
+        <p class="sec-lead">Ciencia, arqueología, arte o una colección privada. Antes de construir nada, te entregamos cuatro cosas claras:</p>
+      </div>
+      <div class="bridge reveal">
+        <div class="deliv"><b>Concepto y guion</b><span>La idea central y la historia de cada capítulo o sala.</span></div>
+        <div class="deliv"><b>Recorrido</b><span>Plano y secuencia de la visita, de la entrada a la salida.</span></div>
+        <div class="deliv"><b>Fichas de experiencia</b><span>Qué vive el visitante y qué tecnología se usa, una por una.</span></div>
+        <div class="deliv"><b>Presupuesto y calendario</b><span>Costo de producción realista y fechas, para decidir con certeza.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap reveal">
+      <div class="cta-panel">
+        <h2>¿Tu museo quiere contar su historia de otra forma?</h2>
+        <p>Cuéntanos del espacio, la colección y el público. Te respondemos en 24 a 48 horas.</p>
+        <a class="pill" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo">argel@andatalab.com →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Andata Lab · México / Worldwide</span>
+    <span>Foto aérea del Museo Descubre: CONAHCYT, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, vía Wikimedia Commons.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  var reveals=document.querySelectorAll('.reveal');
+  var vids=document.querySelectorAll('video[data-lazy]');
+  if(!('IntersectionObserver' in window)){
+    reveals.forEach(function(r){ r.classList.add('in'); });
+    vids.forEach(load); return;
+  }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{ rootMargin:'0px 0px -8% 0px', threshold:.06 });
+  reveals.forEach(function(r){ io.observe(r); });
+  function load(v){ if(v.dataset.loaded) return; v.querySelectorAll('source[data-src]').forEach(function(s){ s.src=s.dataset.src; }); v.load(); v.dataset.loaded='1'; }
+  var vio=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ load(v); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else if(v.dataset.loaded){ v.pause(); } }); },{ rootMargin:'200px 0px' });
+  vids.forEach(function(v){ vio.observe(v); });
+})();
+</script>
+</body>
+</html>
