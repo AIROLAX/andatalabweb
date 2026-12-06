@@ -154,16 +154,13 @@
   .steps li::before{ content:"0" counter(st); color:#7fb2ff; margin-right:8px; font-size:11px; letter-spacing:.1em; }
   @media (min-width:761px) and (pointer:fine){ .steps{ display:none; } }
   .lab--stage{ text-align:left; }
+  .ch p.note{ font-size:12px; color:rgba(255,255,255,.5); margin-top:16px; }
   .lab--stage em{ font-style:normal; color:#7fb2ff; margin-right:7px; }
   @media (max-width:760px), (pointer:coarse){ .lab--stage, .lab--room small{ display:none; } .lab{ font-size:9.5px; padding:5px 8px; letter-spacing:.12em; } .lab--big{ font-size:11px; } }
-  .sketches{ display:grid; grid-template-columns:1.6fr 1fr; gap:12px; margin-top:clamp(32px,4vw,52px); }
-  .sketches figure{ margin:0; position:relative; border-radius:18px; overflow:hidden; background:#efe9dc; }
-  .sketches img{ width:100%; height:clamp(200px,24vw,340px); object-fit:cover; filter:grayscale(.35) contrast(1.05) sepia(.12); }
-  .sketches figcaption{ position:absolute; left:14px; bottom:12px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#2a2a2e; background:rgba(255,255,255,.75); padding:5px 9px; border-radius:99px; }
   .hero-v{ position:relative; margin-top:12px; border-radius:18px; overflow:hidden; background:#000; aspect-ratio:21/9; }
   .hero-v video{ width:100%; height:100%; object-fit:cover; }
   .hero-v .cap{ position:absolute; left:14px; bottom:12px; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; text-shadow:0 1px 10px rgba(0,0,0,.8); }
-  @media (max-width:760px){ .sketches{ grid-template-columns:1fr; } .hero-v{ aspect-ratio:16/10; } .techgrid{ gap:10px 14px; } .techgrid span{ font-size:11.5px; } }
+  @media (max-width:760px){ .hero-v{ aspect-ratio:16/10; } .techgrid{ gap:10px 14px; } .techgrid span{ font-size:11.5px; } }
   .facts{ grid-template-columns:repeat(3,1fr) !important; }
   @media (max-width:760px){ .facts{ grid-template-columns:1fr 1fr !important; } }
   .ch--end h2{ font-size:clamp(2.4rem,5vw,4.2rem); }
@@ -217,9 +214,10 @@
   <button data-go="3"><span data-en="Route">Recorrido</span><b></b></button>
   <button data-go="4"><span data-en="Experiences">Experiencias</span><b></b></button>
   <button data-go="7"><span data-en="Technology">Tecnología</span><b></b></button>
-  <button data-go="8"><span data-en="How we work">Cómo trabajamos</span><b></b></button>
-  <button data-go="9"><span data-en="Already alive">En sala</span><b></b></button>
-  <button data-go="10"><span data-en="Your museum">Tu museo</span><b></b></button>
+  <button data-go="8"><span data-en="Data">Datos</span><b></b></button>
+  <button data-go="9"><span data-en="How we work">Cómo trabajamos</span><b></b></button>
+  <button data-go="10"><span data-en="Already alive">En sala</span><b></b></button>
+  <button data-go="11"><span data-en="Your museum">Tu museo</span><b></b></button>
 </nav>
 <div class="scroll-cue" id="cue" data-en="Scroll">Desliza</div>
 
@@ -258,7 +256,7 @@
     <h2>Happy Cloud Future</h2>
     <p data-en="A sky that changes color with your touch and the sound of the group.">Un cielo que cambia de color con tu tacto y con el sonido del grupo.</p>
     <div class="tech"><span data-en="Immersive wall">Muro inmersivo</span><span data-en="Sensors">Sensores</span><span data-en="Sound &amp; light">Sonido e iluminación</span></div>
-    <figure class="real"><img src="media/muro-interactivo.webp" alt="" loading="lazy"><figcaption><b data-en="In real life">En la vida real</b><span data-en="Interactive wall · Museo Descubre">Muro interactivo · Museo Descubre</span></figcaption></figure>
+    <figure class="real"><img src="media/biointerface.webp" alt="" loading="lazy"><figcaption><b data-en="Another piece of ours">Otra pieza nuestra</b><span data-en="Biointerface · plants that answer your touch">Biointerface · plantas que responden al tacto</span></figcaption></figure>
   </div></div></section>
 
   <section class="ch" data-shot="5"><div class="panel"><div>
@@ -266,7 +264,7 @@
     <h2>Colours of Life</h2>
     <p data-en="Touch the wall and wake up colors that play with memory and emotion.">Toca el muro y despierta colores que juegan con la memoria y la emoción.</p>
     <div class="tech"><span data-en="Touch wall">Muro táctil</span><span data-en="Real-time graphics">Gráficos en tiempo real</span></div>
-    <figure class="real"><img src="media/ohm-manos.jpg" alt="" loading="lazy"><figcaption><b data-en="In real life">En la vida real</b><span data-en="Hands in the light · OHM">Manos en la luz · OHM</span></figcaption></figure>
+    <figure class="real"><img src="media/ai-particles.webp" alt="" loading="lazy"><figcaption><b data-en="Another piece of ours">Otra pieza nuestra</b><span data-en="Immersive AI · your body turned into particles">Immersive AI · tu cuerpo hecho partículas</span></figcaption></figure>
   </div></div></section>
 
   <section class="ch" data-shot="6"><div class="panel"><div>
@@ -290,8 +288,21 @@
     </div>
   </div></div></section>
 
+  <section class="ch" data-shot="10"><div class="panel"><div>
+    <div class="num">06<i></i><span data-en="Data">Datos</span></div>
+    <h2 data-en="Your body is the interface.">Tu cuerpo es la interfaz.</h2>
+    <p data-en="Every visitor writes their own version of the story.">Cada visitante escribe su propia versión de la historia.</p>
+    <div class="techgrid">
+      <div><b data-en="Read">Leer</b><span data-en="Depth cameras read your skeleton, gestures and voice. No buttons.">Cámaras de profundidad leen tu esqueleto, tus gestos y tu voz. Sin botones.</span></div>
+      <div><b data-en="Remember">Recordar</b><span data-en="Check in once (QR or wristband) and every room knows you, with consent.">Te registras una vez (QR o pulsera) y cada sala te reconoce, con tu permiso.</span></div>
+      <div><b data-en="Transform">Transformar</b><span data-en="Movement and data become 3D particles, colors and worlds: data art.">Tu movimiento y tus datos se vuelven partículas 3D, colores y mundos: data art.</span></div>
+      <div><b data-en="Connect">Conectar</b><span data-en="Rooms talk to each other: what you do in one changes the next. You leave with your own piece.">Las salas se hablan: lo que haces en una cambia la siguiente. Te llevas tu propia pieza.</span></div>
+    </div>
+    <p class="note" data-en="The museum gets anonymous flow and dwell-time data to keep improving.">El museo recibe datos anónimos de flujo y permanencia para seguir mejorando.</p>
+  </div></div></section>
+
   <section class="ch" data-shot="8"><div class="panel"><div>
-    <div class="num">06<i></i><span data-en="How we work">Cómo trabajamos</span></div>
+    <div class="num">07<i></i><span data-en="How we work">Cómo trabajamos</span></div>
     <h2 data-en="From first visit to opening.">De la primera visita a la apertura.</h2>
     <p data-en="Six stages. Every piece is tested in our studio before it reaches your rooms.">Seis etapas. Cada pieza se prueba en nuestro estudio antes de llegar a tus salas.</p>
     <ol class="steps">
@@ -302,14 +313,10 @@
   <section class="proof" data-shot="8" id="en-sala">
     <div class="wrap">
       <div class="num"><span data-en="ALREADY ALIVE">EN SALA</span><i></i>Museo Descubre · Aguascalientes</div>
-      <h2 data-en="From sketch to a living room.">Del boceto a una sala viva.</h2>
-      <div class="sketches">
-        <figure><img src="media/sketch-room.webp" alt="" loading="lazy"><figcaption data-en="Sketch · the heart of the museum">Boceto · el corazón del museo</figcaption></figure>
-        <figure><img src="media/sketch-plan.webp" alt="" loading="lazy"><figcaption data-en="Sketch · rooms around the center">Boceto · las salas alrededor del centro</figcaption></figure>
-      </div>
-      <div class="hero-v"><video data-lazy muted loop playsinline preload="none" poster="media/ohm-sala.jpg"><source data-src="media/ohm-sala.mp4" type="video/mp4"></video><span class="cap" data-en="OHM · open to the public">OHM · abierto al público</span></div>
+      <h2 data-en="And this is how it lives.">Y así se vive.</h2>
+      <div class="hero-v"><video data-lazy muted loop playsinline preload="none" poster="media/descubre-sala.jpg"><source data-src="media/descubre-sala.mp4" type="video/mp4"></video><span class="cap" data-en="Walking the rooms">Recorrido por las salas</span></div>
       <div class="grid">
-        <div class="g g1"><video data-lazy muted loop playsinline preload="none" poster="media/descubre-sala.jpg"><source data-src="media/descubre-sala.mp4" type="video/mp4"></video><span class="cap" data-en="Walking the rooms">Recorrido por las salas</span></div>
+        <div class="g g1"><video data-lazy muted loop playsinline preload="none" poster="media/ohm-sala.jpg"><source data-src="media/ohm-sala.mp4" type="video/mp4"></video><span class="cap" data-en="OHM · open to the public">OHM · abierto al público</span></div>
         <div class="g g2"><video data-lazy muted loop playsinline preload="none" poster="media/ohm-manos.jpg"><source data-src="media/ohm-manos.mp4" type="video/mp4"></video><span class="cap" data-en="OHM · hands in the light">OHM · manos en la luz</span></div>
         <div class="g g3"><img src="media/esfera-plasma.webp" alt="" loading="lazy"><span class="cap" data-en="Physics">Física</span></div>
         <div class="g g4"><img src="media/estacion-tablet.webp" alt="" loading="lazy"><span class="cap" data-en="Tablet station">Estación con tablet</span></div>
@@ -323,7 +330,7 @@
         <div><dt data-en="Year">Año</dt><dd>2019–2020</dd></div>
         <div><dt data-en="Our role">Nuestro rol</dt><dd data-en="Creative direction · Production · Interactive art">Dirección creativa · Producción · Arte interactivo</dd></div>
         <div><dt data-en="Scope">Alcance</dt><dd data-en="8 zones · 3 interactive walls · 1 central sculpture">8 zonas · 3 muros interactivos · 1 escultura central</dd></div>
-        <div><dt data-en="Technology">Tecnología</dt><dd data-en="Projection · depth sensors · touch · real time">Proyección · sensores · táctil · tiempo real</dd></div>
+        <div><dt data-en="Visitors">Visitantes</dt><dd data-en="100,000+ a year">Más de 100,000 al año</dd></div>
       </dl>
       <a class="more" href="descubre/" data-en="See the full case (in Spanish) →">Ver el caso completo →</a>
     </div>
@@ -532,6 +539,56 @@ function dust(n, cx, cz, sx, sz, h, color){
 }
 const dustA = dust(isMobile?700:1400, 0, 0, 44, 44, 10, '#8a9bff');
 const dustB = dust(isMobile?300:700, 82, 4, 40, 14, 8, '#b39bff');
+
+
+/* ---------- data: the visitor is read, the data travels, the rooms talk ---------- */
+const dataG = new THREE.Group(); scene.add(dataG); dataG.visible=false;
+const BODY_Z = -15.2, BODY_S = 1.7;
+const J = { head:[0,1.62,0], neck:[0,1.47,0], sh:[0,1.42,0], lS:[-.2,1.42,0], rS:[.2,1.42,0], lE:[-.36,1.14,.04], rE:[.42,1.66,.06], lH:[-.44,.88,.08], rH:[.56,1.92,.1],
+  hip:[0,.92,0], lHp:[-.11,.9,0], rHp:[.11,.9,0], lK:[-.13,.48,.03], rK:[.14,.48,-.02], lA:[-.14,.06,0], rA:[.16,.06,-.04] };
+const BONES = [['head','neck'],['neck','sh'],['lS','rS'],['lS','lE'],['lE','lH'],['rS','rE'],['rE','rH'],['sh','hip'],['lHp','rHp'],['lHp','lK'],['lK','lA'],['rHp','rK'],['rK','rA']];
+const jv = k=>new THREE.Vector3(...J[k]).multiplyScalar(BODY_S).add(new THREE.Vector3(0,0,BODY_Z));
+{ // point-cloud body (what a depth camera sees)
+  const N = isMobile?1500:2800, P=new Float32Array(N*3), R=new Float32Array(N);
+  const parts = [ ...BONES.map(([a,b])=>({a,b,r:(a==='sh'&&b==='hip')?.17:(['lS','rS'].includes(a)?.07:.055)})), {a:'head',b:'head',r:.11} ];
+  for(let i=0;i<N;i++){ const pt=parts[i%parts.length]; const A=jv(pt.a), B=jv(pt.b); const u=Math.random();
+    const c=A.lerp(B,u); const th=Math.random()*6.283, rr=pt.r*BODY_S*(pt.a==='head'?1:(.75+.25*Math.random()));
+    const ph = pt.a==='head' ? Math.acos(2*Math.random()-1) : Math.PI/2;
+    P[i*3]=c.x+Math.cos(th)*Math.sin(ph)*rr; P[i*3+1]=c.y+Math.cos(ph)*rr; P[i*3+2]=c.z+Math.sin(th)*Math.sin(ph)*rr*.7; R[i]=Math.random(); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(P,3)); g.setAttribute('aR',new THREE.BufferAttribute(R,1));
+  const m=new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{ uTime:{value:0}, uOn:{value:0}, uPx:{value:DPR} },
+    vertexShader:`attribute float aR; uniform float uTime,uOn,uPx; varying float vA; void main(){ vec3 p=position;
+      float scan=smoothstep(.12,0.,abs(fract(uTime*.35)*4.2-p.y)); p.x+=sin(uTime*2.+aR*20.)*.01;
+      vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=(1.2+aR*1.4+scan*2.)*uPx*(22./-mv.z); gl_Position=projectionMatrix*mv; vA=(.22+.4*aR+scan*1.2)*uOn; }`,
+    fragmentShader:`varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(vec3(.25,.8,1.)*vA*smoothstep(.5,.1,d),1.); }` });
+  dataG.add(new THREE.Points(g,m)); dataG.userData.body=m;
+}
+{ // tracked skeleton
+  const pts=[]; BONES.forEach(([a,b])=>pts.push(jv(a),jv(b)));
+  const sk=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:hdr('#7ff3ff',2.2), toneMapped:false, transparent:true, opacity:0 }));
+  dataG.add(sk); dataG.userData.sk=sk.material;
+  const jm=new THREE.MeshBasicMaterial({ color:hdr('#ffffff',3), toneMapped:false, transparent:true, opacity:0 }); dataG.userData.jm=jm;
+  Object.keys(J).forEach(k=>{ const s=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8), jm); s.position.copy(jv(k)); dataG.add(s); });
+}
+// data flowing from the visitor to every room, and beams between rooms
+const flowMat = new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{ uTime:{value:0}, uOn:{value:0}, uPx:{value:DPR} },
+  vertexShader:`attribute vec3 aA; attribute vec3 aB; attribute vec3 aCol; attribute float aOff; attribute float aH; attribute float aSp; uniform float uTime,uOn,uPx; varying vec3 vC; varying float vA;
+    void main(){ float u=fract(uTime*aSp+aOff); vec3 c=(aA+aB)*.5+vec3(0.,aH,0.); vec3 p=mix(mix(aA,c,u),mix(c,aB,u),u);
+      vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=(2.2+3.*sin(u*3.1416))*uPx*(22./-mv.z); gl_Position=projectionMatrix*mv; vC=aCol; vA=sin(u*3.1416)*uOn; }`,
+  fragmentShader:`varying vec3 vC; varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(vC*1.8*vA*smoothstep(.5,.05,d),1.); }` });
+{ const A=[],B=[],C=[],O=[],Hh=[],Sp=[]; const col=new THREE.Color();
+  const push=(a,b,c,n,h,sp)=>{ for(let k=0;k<n;k++){ A.push(a.x,a.y,a.z); B.push(b.x,b.y,b.z); col.set(c); C.push(col.r,col.g,col.b); O.push(Math.random()); Hh.push(h*(.8+.4*Math.random())); Sp.push(sp*(.8+.4*Math.random())); } };
+  const chest = jv('sh').add(new THREE.Vector3(0,-.2,0));
+  rooms.forEach(R=>{ const rp=R.g.position.clone(); rp.y=1.6; push(chest, rp, ROOMS[R.i].color, isMobile?70:130, 5.5, .22); });
+  const arcLine = new THREE.LineBasicMaterial({ color:hdr('#9fc2ff',1.3), toneMapped:false, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }); dataG.userData.arc=arcLine;
+  const link=(a,b,c,h)=>{ const aa=a.clone(), bb=b.clone(); aa.y=bb.y=2.9; push(aa,bb,c,isMobile?14:26,h,.35);
+    const mid=aa.clone().add(bb).multiplyScalar(.5); mid.y+=h; const cv=new THREE.QuadraticBezierCurve3(aa,mid,bb);
+    dataG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv.getPoints(40)), arcLine)); };
+  rooms.forEach((R,i)=>{ if(i<rooms.length-1) link(R.g.position, rooms[i+1].g.position, '#bfe0ff', 3.2);
+    if(i%2===0 && i+3<rooms.length) link(R.g.position, rooms[i+3].g.position, ROOMS[i].color, 6.5); });
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(A,3));
+  [['aA',A,3],['aB',B,3],['aCol',C,3],['aOff',O,1],['aH',Hh,1],['aSp',Sp,1]].forEach(([n,a,k])=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,k)));
+  const pts=new THREE.Points(g,flowMat); pts.frustumCulled=false; dataG.add(pts); }
 
 /* ---------- recorrido path ---------- */
 const pathPts = [ [0,-19],[0,-13.5] ];
@@ -806,14 +863,16 @@ const STAGES = [
   { es:'Producción', en:'Production', ses:'Contenido, equipo, fabricación', sen:'Content, hardware, fabrication' },
   { es:'Montaje y apertura', en:'Install & opening', ses:'Ajuste fino, capacitación, soporte', sen:'Fine-tuning, training, support' },
 ];
+label({ es:'Tú', en:'You' }, jv('head').add(new THREE.Vector3(0,.55,0)), s=>isMobile?0:win(s,7.6,7.95,8.45,8.85), '#7ff3ff', true, { es:'Esqueleto · gestos · voz', en:'Skeleton · gestures · voice' });
+label({ es:'Las salas se hablan', en:'Rooms talk to each other' }, new THREE.Vector3(6,6.8,1), s=>isMobile?0:win(s,7.7,8.05,8.45,8.85), '#bfe0ff');
 STAGES.forEach((st,i)=>{ const thd=180+GAP/2+i*(360-GAP)/5, th=THREE.MathUtils.degToRad(thd); const u=.08+(thd-196)/330*.82; const P=new THREE.Vector3(Math.sin(th)*9.6, 1.2, Math.cos(th)*9.6);
-  label({ es:`<em>0${i+1}</em>${st.es}`, en:`<em>0${i+1}</em>${st.en}` }, P, s=>sstep(7.62+.36*u, 7.72+.36*u, s)*(1-sstep(8.5,8.85,s)), null, true, { es:st.ses, en:st.sen }).el.classList.add('lab--stage'); });
+  label({ es:`<em>0${i+1}</em>${st.es}`, en:`<em>0${i+1}</em>${st.en}` }, P, s=>sstep(8.62+.36*u, 8.72+.36*u, s)*(1-sstep(9.5,9.85,s)), null, true, { es:st.ses, en:st.sen }).el.classList.add('lab--stage'); });
 label('OHM', new THREE.Vector3(0,8.9,0), s=>win(s,.8,.98,3.55,3.9), '#5a6bff', true);
 label({ es:'Proyector', en:'Projector' }, new THREE.Vector3(82,8.35,7), s=>win(s,6.55,6.9,7.55,7.85), '#cfd8ff');
 label({ es:'Sensor de profundidad', en:'Depth sensor' }, new THREE.Vector3(82,6.65,.3), s=>win(s,6.55,6.9,7.55,7.85), '#5ff0ff');
 label('Audio', new THREE.Vector3(87.65,1.75,.7), s=>win(s,6.55,6.9,7.55,7.85), '#e6e6ee');
 label({ es:'Software en tiempo real', en:'Real-time software' }, new THREE.Vector3(101.3,2.35,5.1), s=>win(s,6.55,6.9,7.55,7.85), '#7fb2ff');
-const chLabels = chRooms.map((R,i)=>label({ es:'Capítulo '+(i+1), en:'Chapter '+(i+1) }, new THREE.Vector3(R.g.position.x, 5.3, R.g.position.z), s=>sstep(9.35+i*.06,9.75+i*.06,s), CH_COL[i], false, SCULPT_NAMES[i]));
+const chLabels = chRooms.map((R,i)=>label({ es:'Capítulo '+(i+1), en:'Chapter '+(i+1) }, new THREE.Vector3(R.g.position.x, 5.3, R.g.position.z), s=>sstep(10.35+i*.06,10.75+i*.06,s), CH_COL[i], false, SCULPT_NAMES[i]));
 chLabels.forEach(L=>L.el.classList.add('lab--ch'));
 
 /* ---------- camera shots ---------- */
@@ -829,6 +888,7 @@ const SHOTS = [
   { p:V(84,10.5,33),  t:V(84,3.2,0), side:7 },    // 7 tech
   { p:V(24,31,36),    t:V(0,0,-1), side:10, m:{ p:V(20,76,50), t:V(0,0,15) } },       // 8 how we work / proof
   { p:V(0,17,-32),    t:V(0,1.6,-80), side:11, m:()=>chShot() },   // 9 tu museo
+  { p:V(-2,5,-27.5), t:V(3.8,3.2,-12), side:0, m:{ p:V(0,10.5,-37), t:V(0,-5,-6) } },   // 10 data
 ];
 function fitShot(sh){
   const asp = camera.aspect, tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
@@ -927,11 +987,11 @@ function frame(){
   // plan build
   const dip = win(s,1.3,1.85,2.85,3.3);
   rooms.forEach((R,i)=>{ const front = sstep(2,9,R.g.position.z);
-    R.set(sstep(.28+i*.05, .72+i*.035, s) * (1 - .55*sstep(8.2,9.4,s)) * (1 - .93*dip*front)); });
-  ringMat.opacity = sstep(.55,.95,s)*(1-.6*sstep(8.2,9.4,s))*.85; gapMat.opacity = ringMat.opacity;
-  plan.visible = s < 9.6;
+    R.set(sstep(.28+i*.05, .72+i*.035, s) * (1 - .55*sstep(9.2,10.4,s)) * (1 - .93*dip*front)); });
+  ringMat.opacity = sstep(.55,.95,s)*(1-.6*sstep(9.2,10.4,s))*.85; gapMat.opacity = ringMat.opacity;
+  plan.visible = s < 10.6;
   // OHM visuals
-  ohm.visible = s < 9.6 && !(s>4.4 && s<7.6);
+  ohm.visible = s < 10.6 && !(s>4.4 && s<8.85);
   const ohmIntensity = 1 - .6*win(s,3.6,4.2,7.6,8.0);
   // pointer in screen space (real or virtual)
   const idle = now - lastMove > 2.5 || isMobile;
@@ -960,7 +1020,7 @@ function frame(){
   ohm.rotation.y = t*.03;
 
   // path
-  const draw = sstep(2.45, 3.0, s) * (1 - sstep(3.7,4.1,s)) + sstep(7.6,8.0,s)*(1-sstep(8.6,9.3,s));
+  const draw = sstep(2.45, 3.0, s) * (1 - sstep(3.7,4.1,s)) + sstep(8.6,9.0,s)*(1-sstep(9.6,10.3,s));
   tubeGeo.setDrawRange(0, Math.floor(tubeCount * clamp(draw,0,1) / 3) * 3);
   tube.visible = draw > .001;
   const wv = draw>=.999 ? 1 : 0; walker.material.opacity += ((wv) - walker.material.opacity)*.1;
@@ -1018,9 +1078,9 @@ function frame(){
   rigMats.forEach(m=>{ m.opacity = m.userData.base * rigV; });
 
   // chapters
-  chapters.visible = s > 8.6;
+  chapters.visible = s > 9.6;
   if(chapters.visible){
-    chPath.material.opacity = sstep(9.6,9.95,s)*.9;
+    chPath.material.opacity = sstep(10.6,10.95,s)*.9;
     // which room is the visitor pointing at? (idle / touch: a slow guided tour)
     let pick=-1, bestD=170*170;
     if(!idle){ SCULPT.forEach((S,i)=>{ v3.set(0,2,0); S.g.localToWorld(v3); v3.project(camera);
@@ -1028,7 +1088,7 @@ function frame(){
     else pick = [0,1,2,3,4,3,2,1][Math.floor(t/3.4)%8];
     chActive = pick;
     if(pick>=0) chFocus += (pick - chFocus)*(1-Math.pow(.2,dt));
-    chRooms.forEach((R,i)=>{ const b=sstep(9.05+i*.07, 9.65+i*.07, s); R.set(b); const S=SCULPT[i];
+    chRooms.forEach((R,i)=>{ const b=sstep(10.05+i*.07, 10.65+i*.07, s); R.set(b); const S=SCULPT[i];
       S.a += ((i===chActive?1:0) - S.a)*(1-Math.pow(.06,dt));
       const sb = sstep(.45,1,b); S.b=sb; S.g.visible = sb>.01; S.g.scale.setScalar(1.18*Math.max(.001, i===3 ? 1 : sb));
       if(S.g.visible) S.up(t, S.a, sb, dt);
@@ -1037,6 +1097,10 @@ function frame(){
       chLabels[i].el.classList.toggle('lab--on', S.a>.5); });
   }
 
+  const dOn = win(s,7.45,7.95,8.55,9.0); dataG.visible = dOn>.01;
+  if(dataG.visible){ dataG.userData.body.uniforms.uTime.value=t; dataG.userData.body.uniforms.uOn.value=dOn;
+    flowMat.uniforms.uTime.value=t; flowMat.uniforms.uOn.value=dOn; dataG.userData.sk.opacity=dOn*.8; dataG.userData.jm.opacity=dOn; dataG.userData.arc.opacity=dOn*.35;
+    rooms.forEach(R=>{ const pulse=.5+.5*Math.sin(t*2.2+R.i*1.3); R.panelMat.opacity += dOn*(.25+.35*pulse); R.floorGlowMat.opacity += dOn*.25*pulse; }); }
   dustA.rotation.y = t*.01; dustB.position.y = Math.sin(t*.3)*.1;
 
   // labels
