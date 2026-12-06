@@ -40,6 +40,8 @@
     padding:6px 10px; border-radius:999px; background:rgba(8,8,12,.55); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
     transform:translate(-50%,-50%); opacity:0; will-change:transform,opacity; }
   .lab i{ display:inline-block; width:6px; height:6px; border-radius:99px; margin-right:8px; vertical-align:1px; }
+  @media (max-width:760px), (pointer:coarse){ .lab--ch:not(.lab--on){ visibility:hidden; } .hint--rooms{ display:none !important; } }
+  .lab.lab--on{ border-color:rgba(255,255,255,.45); background:rgba(20,22,30,.75); }
   .lab--big{ font-size:13px; padding:8px 14px; }
   .scrim{ position:fixed; inset:auto 0 0 0; height:55vh; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(5,5,7,0) 0%,rgba(5,5,7,.55) 60%,rgba(5,5,7,.8) 100%); }
 
@@ -123,6 +125,15 @@
   footer{ position:relative; z-index:6; background:#050507; border-top:1px solid rgba(255,255,255,.08); padding:28px var(--pad); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12px; color:rgba(255,255,255,.45); }
   footer a{ color:rgba(255,255,255,.7); }
 
+  .why{ font-size:clamp(.9rem,1.05vw,1rem) !important; line-height:1.5; color:rgba(255,255,255,.64) !important; margin-top:14px !important; padding-left:13px; border-left:2px solid rgba(127,178,255,.55); max-width:430px !important; }
+  .why b{ display:block; font-size:10.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#9fc2ff; margin-bottom:4px; }
+  .lang{ all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; letter-spacing:.08em; padding:7px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.22); color:rgba(255,255,255,.45); transition:border-color .3s; }
+  .lang:hover{ border-color:rgba(255,255,255,.5); }
+  .lang i{ font-style:normal; opacity:.4; } .lang span.on{ color:#fff; }
+  @media (max-width:720px){ .nav-links .lang{ display:inline-flex; } }
+  .lab small{ display:block; font-size:9.5px; font-weight:500; letter-spacing:.12em; color:rgba(255,255,255,.6); margin-top:3px; text-align:center; }
+  .timeline div span{ display:block; }
+  @media (max-width:760px){ .ch p{ font-size:.95rem; margin-top:12px; } .tech{ margin-top:12px; } .hint{ margin-top:12px; } }
   #loader{ position:fixed; inset:0; z-index:50; background:#050507; display:grid; place-items:center; transition:opacity .9s ease, visibility .9s; }
   #loader div{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.6); }
   #loader i{ display:block; width:140px; height:1px; margin:16px auto 0; background:rgba(255,255,255,.15); position:relative; overflow:hidden; }
@@ -142,7 +153,7 @@
 </script>
 </head>
 <body data-brand="airolax">
-<div id="loader"><div>Construyendo el museo<i></i></div></div>
+<div id="loader"><div><span id="loadTxt">Construyendo el museo</span><i></i></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <div class="scrim" aria-hidden="true"></div>
@@ -150,127 +161,161 @@
 <header class="nav">
   <a class="brand" href="../" aria-label="Andata Lab"><img src="../Imagenes/logo-mark.png" alt="">Andata&nbsp;Lab*</a>
   <nav class="nav-links">
-    <a href="../#work">Proyectos</a>
-    <a href="descubre/">Caso completo</a>
-    <a class="cta" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo">Escríbenos</a>
+    <a href="../#work" data-en="Work">Proyectos</a>
+    <a href="descubre/" data-en="Full case (ES)">Caso completo</a>
+    <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Switch language"><span data-l="es">ES</span><i>/</i><span data-l="en">EN</span></button>
+    <a class="cta" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo" data-en-href="mailto:argel@andatalab.com?subject=Museum%20project" data-en="Contact">Escríbenos</a>
   </nav>
 </header>
 
 <nav class="index" aria-label="Capítulos">
-  <button data-go="1"><span>Escuchar</span><b></b></button>
-  <button data-go="2"><span>Concepto</span><b></b></button>
-  <button data-go="3"><span>Recorrido</span><b></b></button>
-  <button data-go="4"><span>Experiencias</span><b></b></button>
-  <button data-go="7"><span>Tecnología</span><b></b></button>
-  <button data-go="8"><span>Instalación</span><b></b></button>
-  <button data-go="9"><span>En sala</span><b></b></button>
-  <button data-go="10"><span>Tu museo</span><b></b></button>
+  <button data-go="1"><span data-en="Listen">Escuchar</span><b></b></button>
+  <button data-go="2"><span data-en="Concept">Concepto</span><b></b></button>
+  <button data-go="3"><span data-en="Route">Recorrido</span><b></b></button>
+  <button data-go="4"><span data-en="Experiences">Experiencias</span><b></b></button>
+  <button data-go="7"><span data-en="Technology">Tecnología</span><b></b></button>
+  <button data-go="8"><span data-en="Install">Instalación</span><b></b></button>
+  <button data-go="9"><span data-en="On site">En sala</span><b></b></button>
+  <button data-go="10"><span data-en="Your museum">Tu museo</span><b></b></button>
 </nav>
-<div class="scroll-cue" id="cue">Desliza</div>
+<div class="scroll-cue" id="cue" data-en="Scroll">Desliza</div>
 
 <main>
   <section class="ch ch--intro" data-shot="0"><div class="panel"><div>
-    <div class="eyebrow">Andata Lab · Museografía interactiva</div>
-    <h1>MUSEOS</h1>
-    <div class="sub">que se recorren con el cuerpo.</div>
+    <div class="eyebrow" data-en="Andata Lab · Interactive museography">Andata Lab · Museografía interactiva</div>
+    <h1 data-en="MUSEUMS">MUSEOS</h1>
+    <div class="sub" data-en="you explore with your body.">que se recorren con el cuerpo.</div>
   </div></div></section>
 
   <section class="ch" data-shot="1"><div class="panel"><div>
-    <div class="num">01<i></i>Escuchar</div>
-    <h2>Todo empieza por el espacio.</h2>
-    <p>Recorremos el lugar, la colección y el público. Aquí, el Museo Descubre de Aguascalientes, reconstruido sala por sala.</p>
+    <div class="num">01<i></i><span data-en="Listen">Escuchar</span></div>
+    <h2 data-en="It all starts with the space.">Todo empieza por el espacio.</h2>
+    <p data-en="We walk the building, the collection and the audience. Here, Museo Descubre in Aguascalientes, rebuilt room by room.">Recorremos el lugar, la colección y el público. Aquí, el Museo Descubre de Aguascalientes, reconstruido sala por sala.</p>
+    <p class="why" data-en="<b>Why</b>The building already tells a story. Reading its flows, heights and light keeps us from designing against it."><b>Por qué</b>El edificio ya cuenta una historia. Leer sus flujos, alturas y luz evita diseñar en su contra.</p>
   </div></div></section>
 
   <section class="ch" data-shot="2"><div class="panel"><div>
-    <div class="num">02<i></i>Concepto</div>
-    <h2>Una idea central.</h2>
-    <p>OHM: un corazón de luz al centro del museo, y la ciencia girando a su alrededor.</p>
-    <div class="hint">Pasa el cursor por los haces</div>
+    <div class="num">02<i></i><span data-en="Concept">Concepto</span></div>
+    <h2 data-en="One central idea.">Una idea central.</h2>
+    <p data-en="OHM: a heart of light at the center of the museum, with science orbiting around it.">OHM: un corazón de luz al centro del museo, y la ciencia girando a su alrededor.</p>
+    <p class="why" data-en="<b>Why</b>An icon visible from every room keeps visitors oriented and becomes the museum’s signature image."><b>Por qué</b>Un ícono visible desde todas las salas orienta al visitante y se vuelve la imagen del museo.</p>
+    <div class="hint" data-en="Hover over the beams">Pasa el cursor por los haces</div>
   </div></div></section>
 
   <section class="ch" data-shot="3"><div class="panel"><div>
-    <div class="num">03<i></i>Recorrido</div>
-    <h2>Un orden para la visita.</h2>
-    <p>Ocho zonas alrededor de OHM. El plano asegura que el visitante pase por todas y vuelva siempre al centro.</p>
+    <div class="num">03<i></i><span data-en="Route">Recorrido</span></div>
+    <h2 data-en="An order for the visit.">Un orden para la visita.</h2>
+    <p data-en="Eight zones around OHM. The plan makes sure visitors pass through every one and always come back to the center.">Ocho zonas alrededor de OHM. El plano asegura que el visitante pase por todas y vuelva siempre al centro.</p>
+    <p class="why" data-en="<b>Why these rooms</b>Each room is one science theme with a different kind of interaction (watch, touch, play) so the pace never repeats. The ring has no dead ends."><b>Por qué estas salas</b>Cada sala es un tema de ciencia con un tipo de interacción distinto (mirar, tocar, jugar) para que el ritmo nunca se repita. El anillo no tiene callejones.</p>
   </div></div></section>
 
   <section class="ch" data-shot="4"><div class="panel"><div>
-    <div class="num">04<i></i>Experiencias</div>
+    <div class="num">04<i></i><span data-en="Experiences">Experiencias</span></div>
     <h2>Happy Cloud Future</h2>
-    <p>Un cielo que cambia de color con tu tacto y con el sonido.</p>
-    <div class="tech"><span>Muro inmersivo</span><span>Sensores</span><span>Sonido e iluminación</span></div>
-    <div class="hint">Mueve el cursor sobre el muro</div>
+    <p data-en="A sky that changes color with your touch and with sound.">Un cielo que cambia de color con tu tacto y con el sonido.</p>
+    <p class="why" data-en="<b>Why</b>A wall that answers sound and movement works for a whole group, not just whoever touches it."><b>Por qué</b>Un muro que responde al sonido y al movimiento funciona para un grupo entero, no solo para quien lo toca.</p>
+    <div class="tech"><span data-en="Immersive wall">Muro inmersivo</span><span data-en="Sensors">Sensores</span><span data-en="Sound &amp; light">Sonido e iluminación</span></div>
+    <div class="hint" data-en="Move the cursor over the wall">Mueve el cursor sobre el muro</div>
   </div></div></section>
 
   <section class="ch" data-shot="5"><div class="panel"><div>
-    <div class="num">04<i></i>Experiencias</div>
+    <div class="num">04<i></i><span data-en="Experiences">Experiencias</span></div>
     <h2>Colours of Life</h2>
-    <p>Toca el muro y despierta colores que juegan con la memoria y la emoción.</p>
-    <div class="tech"><span>Muro táctil</span><span>Gráficos en tiempo real</span></div>
-    <div class="hint">Toca el muro</div>
+    <p data-en="Touch the wall and wake up colors that play with memory and emotion.">Toca el muro y despierta colores que juegan con la memoria y la emoción.</p>
+    <p class="why" data-en="<b>Why</b>Touch needs no instructions. A child gets it as fast as a grandparent."><b>Por qué</b>El tacto no necesita instrucciones. Lo entiende igual un niño que un abuelo.</p>
+    <div class="tech"><span data-en="Touch wall">Muro táctil</span><span data-en="Real-time graphics">Gráficos en tiempo real</span></div>
+    <div class="hint" data-en="Touch the wall">Toca el muro</div>
   </div></div></section>
 
   <section class="ch" data-shot="6"><div class="panel"><div>
-    <div class="num">04<i></i>Experiencias</div>
+    <div class="num">04<i></i><span data-en="Experiences">Experiencias</span></div>
     <h2>The Game of Transcenders</h2>
-    <p>Pon la mano y los datos toman forma frente a ti.</p>
-    <div class="tech"><span>Sensor de mano</span><span>Gráficas 3D</span><span>Datos en vivo · IPG Mediabrands</span></div>
-    <div class="hint">Lleva el cursor a la mano</div>
+    <p data-en="Raise your hand and the data takes shape in front of you.">Pon la mano y los datos toman forma frente a ti.</p>
+    <p class="why" data-en="<b>Why</b>The sensor reads your hand without contact (no wear, nothing to clean) and live data makes every visit different."><b>Por qué</b>El sensor lee la mano sin contacto (sin desgaste, nada que limpiar) y los datos en vivo hacen cada visita distinta.</p>
+    <div class="tech"><span data-en="Hand sensor">Sensor de mano</span><span data-en="3D charts">Gráficas 3D</span><span data-en="Live data · IPG Mediabrands">Datos en vivo · IPG Mediabrands</span></div>
+    <div class="hint" data-en="Bring the cursor to the hand">Lleva el cursor a la mano</div>
   </div></div></section>
 
   <section class="ch" data-shot="7"><div class="panel"><div>
-    <div class="num">05<i></i>Tecnología</div>
-    <h2>Lo que no se ve.</h2>
-    <p>Proyección, sensores, audio y software en tiempo real, diseñados para cada sala y probados antes de llegar al museo.</p>
-    <div class="tech"><span>Projection mapping</span><span>Sensores de profundidad</span><span>TouchDesigner</span><span>Unity</span><span>Arduino</span></div>
+    <div class="num">05<i></i><span data-en="Technology">Tecnología</span></div>
+    <h2 data-en="What you don’t see.">Lo que no se ve.</h2>
+    <p data-en="Projection, sensors, audio and real-time software, designed for each room.">Proyección, sensores, audio y software en tiempo real, diseñados para cada sala.</p>
+    <p class="why" data-en="<b>Why this stack</b>Off-the-shelf hardware and real-time software: if something fails it’s swapped fast, and content can change without construction."><b>Por qué esta tecnología</b>Equipo comercial y software en tiempo real: si algo falla se reemplaza rápido, y el contenido cambia sin obra.</p>
+    <div class="tech"><span>Projection mapping</span><span data-en="Depth sensors">Sensores de profundidad</span><span>TouchDesigner</span><span>Unity</span><span>Arduino</span></div>
   </div></div></section>
 
   <section class="ch" data-shot="8"><div class="panel"><div>
-    <div class="num">06<i></i>Instalación</div>
-    <h2>Cinco meses, del concepto a la apertura.</h2>
+    <div class="num">06<i></i><span data-en="Install">Instalación</span></div>
+    <h2 data-en="Five months, from concept to opening.">Cinco meses, del concepto a la apertura.</h2>
+    <p class="why" data-en="<b>Why it works</b>Every piece is tested in our studio before install; on site we only fine-tune."><b>Por qué funciona</b>Cada pieza se prueba en nuestro estudio antes del montaje; en sala solo se afina.</p>
     <div class="timeline">
-      <div><b>Abr</b>Concepto</div><div><b>May</b>Diseño</div><div><b>Jun</b>Producción</div><div><b>Jul</b>Montaje</div><div><b>Ago</b>Apertura</div>
+      <div><b data-en="Apr">Abr</b><span data-en="Concept">Concepto</span></div><div><b>May</b><span data-en="Design">Diseño</span></div><div><b>Jun</b><span data-en="Production">Producción</span></div><div><b>Jul</b><span data-en="Install">Montaje</span></div><div><b data-en="Aug">Ago</b><span data-en="Opening">Apertura</span></div>
     </div>
   </div></div></section>
 
   <section class="proof" data-shot="8" id="en-sala">
     <div class="wrap">
-      <div class="num">EN SALA<i></i>Museo Descubre</div>
-      <h2>Y así se vivió.</h2>
-      <p class="lead">Lo que viste arriba es la reconstrucción. Esto es el museo funcionando, con visitantes.</p>
+      <div class="num"><span data-en="ON SITE">EN SALA</span><i></i>Museo Descubre</div>
+      <h2 data-en="And this is how it was lived.">Y así se vivió.</h2>
+      <p class="lead" data-en="What you saw above is the reconstruction. This is the museum running, with visitors.">Lo que viste arriba es la reconstrucción. Esto es el museo funcionando, con visitantes.</p>
       <div class="grid">
-        <div class="g g1"><video data-lazy muted loop playsinline preload="none" poster="media/descubre-sala.jpg"><source data-src="media/descubre-sala.mp4" type="video/mp4"></video><span class="cap">Recorrido por las salas</span></div>
-        <div class="g g2"><video data-lazy muted loop playsinline preload="none" poster="media/ohm-manos.jpg"><source data-src="media/ohm-manos.mp4" type="video/mp4"></video><span class="cap">OHM · manos en la luz</span></div>
-        <div class="g g3"><img src="media/esfera-plasma.webp" alt="Visitantes con la esfera de plasma" loading="lazy"><span class="cap">Física</span></div>
-        <div class="g g4"><img src="media/estacion-tablet.webp" alt="Estación interactiva con tablet" loading="lazy"><span class="cap">Estación con tablet</span></div>
-        <div class="g g5"><img src="media/galeria-nissan.webp" alt="Galería de la Sala Nissan" loading="lazy"><span class="cap">Sala Nissan</span></div>
-        <div class="g g6"><img src="media/muro-interactivo.webp" alt="Visitantes frente al muro interactivo" loading="lazy"><span class="cap">Muro interactivo</span></div>
+        <div class="g g1"><video data-lazy muted loop playsinline preload="none" poster="media/descubre-sala.jpg"><source data-src="media/descubre-sala.mp4" type="video/mp4"></video><span class="cap" data-en="Walking the rooms">Recorrido por las salas</span></div>
+        <div class="g g2"><video data-lazy muted loop playsinline preload="none" poster="media/ohm-manos.jpg"><source data-src="media/ohm-manos.mp4" type="video/mp4"></video><span class="cap" data-en="OHM · hands in the light">OHM · manos en la luz</span></div>
+        <div class="g g3"><img src="media/esfera-plasma.webp" alt="Visitantes con la esfera de plasma" loading="lazy"><span class="cap" data-en="Physics">Física</span></div>
+        <div class="g g4"><img src="media/estacion-tablet.webp" alt="Estación interactiva con tablet" loading="lazy"><span class="cap" data-en="Tablet station">Estación con tablet</span></div>
+        <div class="g g5"><img src="media/galeria-nissan.webp" alt="Galería de la Sala Nissan" loading="lazy"><span class="cap" data-en="Nissan Room">Sala Nissan</span></div>
+        <div class="g g6"><img src="media/muro-interactivo.webp" alt="Visitantes frente al muro interactivo" loading="lazy"><span class="cap" data-en="Interactive wall">Muro interactivo</span></div>
         <div class="g g7"><video data-lazy muted loop playsinline preload="none" poster="media/ohm-laser.jpg"><source data-src="media/ohm-laser.mp4" type="video/mp4"></video><span class="cap">OHM</span></div>
       </div>
       <dl class="facts">
-        <div><dt>Cliente</dt><dd>Museo Descubre · Gob. de Aguascalientes</dd></div>
-        <div><dt>Aliados</dt><dd>Nissan · IPG Mediabrands</dd></div>
-        <div><dt>Rol</dt><dd>Dirección creativa · Gestión · Arte interactivo</dd></div>
-        <div><dt>Año</dt><dd>2019–2020</dd></div>
+        <div><dt data-en="Client">Cliente</dt><dd data-en="Museo Descubre · State of Aguascalientes">Museo Descubre · Gob. de Aguascalientes</dd></div>
+        <div><dt data-en="Partners">Aliados</dt><dd>Nissan · IPG Mediabrands</dd></div>
+        <div><dt data-en="Role">Rol</dt><dd data-en="Creative direction · Production · Interactive art">Dirección creativa · Gestión · Arte interactivo</dd></div>
+        <div><dt data-en="Year">Año</dt><dd>2019–2020</dd></div>
       </dl>
-      <a class="more" href="descubre/">Ver el caso completo →</a>
+      <a class="more" href="descubre/" data-en="See the full case (in Spanish) →">Ver el caso completo →</a>
     </div>
   </section>
 
   <section class="ch ch--end" data-shot="9"><div class="panel"><div>
-    <div class="num">TU MUSEO</div>
-    <h2>Tu historia, en capítulos.</h2>
-    <p>El mismo método sirve para cualquier colección. Antes de construir nada, te entregamos:</p>
-    <div class="deliv"><span>Concepto y guion</span><span>Recorrido</span><span>Fichas de experiencia</span><span>Presupuesto y calendario</span></div>
-    <a class="btn" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo">Conversemos →</a>
+    <div class="num" data-en="YOUR MUSEUM">TU MUSEO</div>
+    <h2 data-en="Your story, in chapters.">Tu historia, en capítulos.</h2>
+    <p data-en="Each chapter, its own interactive piece. The same method works for any collection. Before building anything, you get:">Cada capítulo, su propia pieza interactiva. El mismo método sirve para cualquier colección. Antes de construir nada, te entregamos:</p>
+    <div class="deliv"><span data-en="Concept &amp; script">Concepto y guion</span><span data-en="Visitor route">Recorrido</span><span data-en="Experience sheets">Fichas de experiencia</span><span data-en="Budget &amp; schedule">Presupuesto y calendario</span></div>
+    <div class="hint hint--rooms" data-en="Hover over the rooms">Pasa el cursor por las salas</div>
+    <a class="btn" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo" data-en-href="mailto:argel@andatalab.com?subject=Museum%20project" data-en="Let’s talk →">Conversemos →</a>
   </div></div></section>
 </main>
 
 <footer>
   <span>© <span id="year">2026</span> Andata Lab · México / Worldwide · argel@andatalab.com</span>
-  <span>Reconstrucción 3D en tiempo real hecha por Andata Lab. Escenas ilustrativas del proceso de diseño.</span>
+  <span data-en="Real-time 3D reconstruction by Andata Lab. Illustrative scenes of the design process.">Reconstrucción 3D en tiempo real hecha por Andata Lab. Escenas ilustrativas del proceso de diseño.</span>
 </footer>
 
+<script>
+(function(){
+  var T={ es:{ title:'Museos que se recorren con el cuerpo | Andata Lab', desc:'Museografía interactiva y experiencias inmersivas. Recorre en 3D cómo diseñamos un museo: espacio, concepto, recorrido, experiencias, tecnología e instalación.', load:'Construyendo el museo' },
+          en:{ title:'Museums you explore with your body | Andata Lab', desc:'Interactive museography and immersive experiences. Walk through, in 3D, how we design a museum: space, concept, route, experiences, technology and install.', load:'Building the museum' } };
+  var els=[].slice.call(document.querySelectorAll('[data-en]')), hrefs=[].slice.call(document.querySelectorAll('[data-en-href]'));
+  els.forEach(function(el){ el.setAttribute('data-es', el.innerHTML); });
+  hrefs.forEach(function(el){ el.setAttribute('data-es-href', el.getAttribute('href')); });
+  function pick(){ var q=new URLSearchParams(location.search).get('lang'); if(q==='en'||q==='es') return q;
+    try{ var st=localStorage.getItem('andata-lang'); if(st==='en'||st==='es') return st; }catch(e){}
+    return (navigator.language||'es').toLowerCase().indexOf('es')===0 ? 'es' : 'en'; }
+  function set(l, save){ document.documentElement.lang=l;
+    els.forEach(function(el){ el.innerHTML = el.getAttribute(l==='en'?'data-en':'data-es'); });
+    hrefs.forEach(function(el){ el.setAttribute('href', el.getAttribute(l==='en'?'data-en-href':'data-es-href')); });
+    document.title=T[l].title; var m=document.querySelector('meta[name=description]'); if(m) m.setAttribute('content',T[l].desc);
+    var lt=document.getElementById('loadTxt'); if(lt) lt.textContent=T[l].load;
+    [].forEach.call(document.querySelectorAll('#lang [data-l]'), function(s){ s.classList.toggle('on', s.getAttribute('data-l')===l); });
+    if(save){ try{ localStorage.setItem('andata-lang', l); }catch(e){}
+      var u=new URL(location.href); if(l==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); }
+    if(window.__onLang) window.__onLang(l); }
+  window.__lang=function(){ return document.documentElement.lang==='en'?'en':'es'; };
+  set(pick(), false);
+  document.getElementById('lang').addEventListener('click', function(){ set(window.__lang()==='es'?'en':'es', true); });
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -601,19 +646,108 @@ const chRooms = CH_COL.map((c,i)=>{ const x=(i-2)*9; const z=-80-((i-2)*(i-2))*1
 const chPath = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(chRooms.map(R=>new THREE.Vector3(R.g.position.x,.08,R.g.position.z+4.6))),120,.05,6,false), new THREE.MeshBasicMaterial({ color:hdr('#56e0a8',2), toneMapped:false, transparent:true, opacity:0 }));
 chapters.add(chPath); chapters.visible=false;
 
+/* ---------- chapter sculptures: one interactive piece per room ---------- */
+const SCULPT_NAMES = [
+  { es:'Anillos de luz',   en:'Light rings' },
+  { es:'Nube que respira', en:'Breathing cloud' },
+  { es:'Campo táctil',     en:'Touch field' },
+  { es:'Órbitas',          en:'Orbits' },
+  { es:'Hilos de luz',     en:'Light threads' },
+];
+const addMat = (c,k,op=1)=>new THREE.MeshBasicMaterial({ color:hdr(c,k), toneMapped:false, transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false });
+const plinthMat = new THREE.MeshStandardMaterial({ color:'#0c0d12', roughness:.55, metalness:.4 });
+function plinth(g, c, r=1.25){
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r+.08, .2, 64), plinthMat); p.position.y=.1; g.add(p);
+  const e = new THREE.Mesh(new THREE.TorusGeometry(r+.02,.012,6,128), addMat(c,2.2,.9)); e.rotation.x=Math.PI/2; e.position.y=.205; g.add(e);
+  return e; }
+const SCULPT = chRooms.map((R,i)=>{
+  const c = CH_COL[i]; const g = new THREE.Group(); g.position.set(0,0,-.35); R.g.add(g);
+  const S = { g, a:0, b:0, c, edge:plinth(g,c), up:()=>{} };
+  if(i===0){ // light rings: a column of rings that breathe like a sound wave
+    const rings=[]; for(let k=0;k<14;k++){ const m=new THREE.Mesh(new THREE.TorusGeometry(1,.016,8,140), addMat(c,2.4,.8)); m.rotation.x=Math.PI/2; m.position.y=.5+k*.22; g.add(m); rings.push(m); }
+    const core=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,3.1,8), addMat('#ffffff',3,.9)); core.position.y=1.95; g.add(core);
+    S.up=(t,a)=>rings.forEach((m,k)=>{ const w=.5+.5*Math.sin(t*(1.3+a*1.6)-k*.55); const r=.32+.5*w*(.45+.55*a)+.12*a;
+      m.scale.set(r,r,1); m.rotation.x=Math.PI/2+Math.sin(t*.7+k*.4)*.28*a; m.rotation.y=Math.cos(t*.6+k*.3)*.2*a; m.material.opacity=.25+.7*w*(.35+.65*a); });
+  }
+  if(i===1){ // breathing particle cloud: disperses when you approach
+    const N = isMobile?800:1600; const P=new Float32Array(N*3), A=new Float32Array(N);
+    for(let k=0;k<N;k++){ const y=1-2*(k+.5)/N, r=Math.sqrt(1-y*y), th=k*2.39996; P[k*3]=Math.cos(th)*r; P[k*3+1]=y; P[k*3+2]=Math.sin(th)*r; A[k]=Math.random(); }
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(P,3)); geo.setAttribute('aR',new THREE.BufferAttribute(A,1));
+    const mat=new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+      uniforms:{ uTime:{value:0}, uAct:{value:0}, uCol:{value:new THREE.Color(c)}, uPx:{value:DPR}, uB:{value:0} },
+      vertexShader:`attribute float aR; uniform float uTime,uAct,uPx,uB; varying float vA; varying float vR;
+        void main(){ vec3 d=position;
+          float n=sin(d.x*3.1+uTime*1.1)*sin(d.y*3.7-uTime*.9)*sin(d.z*2.9+uTime*.7);
+          float r=(1.0+n*.2*(.4+uAct)+uAct*.55*aR*(.6+.4*sin(uTime*2.+aR*9.)))*uB;
+          vec3 p=d*r+vec3(0.,2.05,0.); p.y+=sin(uTime*.9+aR*6.283)*.05;
+          vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=(1.6+aR*2.2)*uPx*(24./-mv.z); gl_Position=projectionMatrix*mv; vA=.45+.8*uAct; vR=aR; }`,
+      fragmentShader:`uniform vec3 uCol; varying float vA; varying float vR; void main(){ vec2 q=gl_PointCoord-.5; float d=length(q); if(d>.5) discard;
+        vec3 col=mix(uCol,vec3(1.),vR*.45)*vA*1.6; gl_FragColor=vec4(col*smoothstep(.5,.05,d),1.); }` });
+    g.add(new THREE.Points(geo,mat));
+    S.up=(t,a,b)=>{ mat.uniforms.uTime.value=t; mat.uniforms.uAct.value=a; mat.uniforms.uB.value=b; };
+  }
+  if(i===2){ // touch field: pin-art rods that dent where the visitor reaches
+    const NX=15, NZ=13, SP=.155, n=NX*NZ;
+    const geo=new THREE.BoxGeometry(.075,1,.075); geo.translate(0,.5,0);
+    const rods=new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color:'#ffffff', toneMapped:false }), n); rods.instanceMatrix.setUsage(THREE.DynamicDrawUsage); g.add(rods);
+    const cells=[]; for(let ix=0;ix<NX;ix++) for(let iz=0;iz<NZ;iz++) cells.push([(ix-(NX-1)/2)*SP,(iz-(NZ-1)/2)*SP]);
+    const col=new THREE.Color(), base=new THREE.Color(c), M=new THREE.Matrix4(), Q=new THREE.Quaternion(), Pp=new THREE.Vector3(), Sc=new THREE.Vector3();
+    cells.forEach((_,k)=>rods.setColorAt(k,col.set('#000')));
+    S.up=(t,a,b)=>{ const cx=.62*Math.cos(t*.8), cz=.5*Math.sin(t*1.1);
+      cells.forEach(([x,z],k)=>{ const L=Math.hypot(x,z), d2=(x-cx)**2+(z-cz)**2;
+        const h=(.55+.38*Math.sin(L*7-t*2.2)*Math.cos(x*4+t*.7) + a*(1.9*Math.exp(-d2*6) - .1)) * b;
+        Pp.set(x,.2,z); Sc.set(1,Math.max(.02,h),1); M.compose(Pp,Q,Sc); rods.setMatrixAt(k,M);
+        rods.setColorAt(k, col.copy(base).multiplyScalar(.45+1.9*clamp(h/1.6,0,1)*(.55+.7*a))); });
+      rods.instanceMatrix.needsUpdate=true; rods.instanceColor.needsUpdate=true; };
+  }
+  if(i===3){ // orbits: a gyroscope that speeds up and opens with presence
+    const o1=new THREE.Group(), o2=new THREE.Group(), o3=new THREE.Group(); o1.position.y=2.05; g.add(o1); o1.add(o2); o2.add(o3);
+    const t1=new THREE.Mesh(new THREE.TorusGeometry(1.15,.022,10,160), addMat(c,2.2)); o1.add(t1);
+    const t2=new THREE.Mesh(new THREE.TorusGeometry(.92,.022,10,160), addMat(c,2.6)); t2.rotation.y=Math.PI/2; o2.add(t2);
+    const t3=new THREE.Mesh(new THREE.TorusGeometry(.7,.022,10,160), addMat('#ffffff',2.4,.9)); t3.rotation.x=Math.PI/2; o3.add(t3);
+    const coreM=addMat('#ffffff',3.2); const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.2,2), coreM); o1.add(core);
+    const shell=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(.42,1)), new THREE.LineBasicMaterial({ color:hdr(c,1.6), toneMapped:false, transparent:true, opacity:.5 })); o1.add(shell);
+    let ph=0;
+    S.up=(t,a,b,dt)=>{ ph+=dt*(.35+1.8*a); o1.rotation.y=ph; o2.rotation.x=ph*1.3+.4; o3.rotation.z=ph*1.7; o1.scale.setScalar(b*(1+.12*a));
+      shell.rotation.y=-ph*2; shell.material.opacity=.25+.6*a; core.scale.setScalar(.8+.6*a+.1*Math.sin(t*4)); };
+  }
+  if(i===4){ // light threads: a twisted hyperboloid of strings
+    const N=60, R0=1.05, Y0=.35, Y1=3.55; const pos=new Float32Array(N*6), colA=new Float32Array(N*6);
+    const cB=new THREE.Color(c).multiplyScalar(1.6), cT=new THREE.Color('#ffffff').multiplyScalar(1.4);
+    for(let k=0;k<N;k++){ colA.set([cB.r,cB.g,cB.b,cT.r,cT.g,cT.b],k*6); }
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('color',new THREE.BufferAttribute(colA,3));
+    const lines=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({ vertexColors:true, toneMapped:false, transparent:true, opacity:.75, blending:THREE.AdditiveBlending, depthWrite:false })); g.add(lines);
+    const r1=new THREE.Mesh(new THREE.TorusGeometry(R0,.02,8,140), addMat(c,2.2)); r1.rotation.x=Math.PI/2; r1.position.y=Y0; g.add(r1);
+    const r2=new THREE.Mesh(new THREE.TorusGeometry(R0,.02,8,140), addMat('#ffffff',1.4,.85)); r2.rotation.x=Math.PI/2; r2.position.y=Y1; g.add(r2);
+    S.up=(t,a,b)=>{ const tw=.9+a*1.5+.25*Math.sin(t*.7); const y1=Y0+(Y1-Y0)*b; r2.position.y=y1;
+      for(let k=0;k<N;k++){ const th=k/N*Math.PI*2+t*.12; pos.set([Math.cos(th)*R0,Y0,Math.sin(th)*R0, Math.cos(th+tw)*R0,y1,Math.sin(th+tw)*R0],k*6); }
+      geo.attributes.position.needsUpdate=true; lines.material.opacity=.4+.5*a; };
+  }
+  return S;
+});
+let chActive=-1, chFocus=2;
+// portrait screens: the camera visits one room at a time, following the active piece
+function chShot(){ const i=chFocus, x=(i-2)*9, z=-80-((i-2)*(i-2))*1.3;
+  const dx=-x, dz=-52-z, L=Math.hypot(dx,dz)||1, D=33;
+  return { p:V(x+dx/L*D, 12.4, z+dz/L*D), t:V(x, 10.4, z) }; }
+
 /* ---------- HTML labels ---------- */
 const labelsEl = $('#labels'); const LABELS=[];
-function label(text, pos, vis, color, big){
-  const el=document.createElement('div'); el.className='lab'+(big?' lab--big':'');
-  el.innerHTML=(color?`<i style="background:${color};box-shadow:0 0 10px ${color}"></i>`:'')+text; labelsEl.appendChild(el);
-  LABELS.push({ el, pos, vis }); }
-ROOMS.forEach(r=>label(r.n, new THREE.Vector3(r.x*.93, 4.6, r.z*.93), s=>win(s,.8,.98,3.55,3.9), r.color));
+const tr = x => x==null ? '' : (typeof x==='string' ? x : x[window.__lang ? window.__lang() : 'es']);
+function renderLabel(L){ L.el.innerHTML=(L.color?`<i style="background:${L.color};box-shadow:0 0 10px ${L.color}"></i>`:'')+tr(L.text)+(L.sub?`<small>${tr(L.sub)}</small>`:''); }
+function label(text, pos, vis, color, big, sub){
+  const el=document.createElement('div'); el.className='lab'+(big?' lab--big':''); labelsEl.appendChild(el);
+  const L={ el, pos, vis, text, color, sub }; LABELS.push(L); renderLabel(L); return L; }
+window.__onLang = ()=>LABELS.forEach(renderLabel);
+const ROOM_EN={ 'Espacio':'Space','Tierra':'Earth','Sala de Cine':'Cinema','Biología':'Biology','Tecnología':'Technology','Física':'Physics','Sala Nissan':'Nissan Room' };
+ROOMS.forEach(r=>label({ es:r.n, en:ROOM_EN[r.n]||r.n }, new THREE.Vector3(r.x*.93, 4.6, r.z*.93), s=>win(s,.8,.98,3.55,3.9), r.color));
 label('OHM', new THREE.Vector3(0,8.9,0), s=>win(s,.8,.98,3.55,3.9), '#5a6bff', true);
-label('Proyector', new THREE.Vector3(82,8.35,7), s=>win(s,6.55,6.9,7.55,7.85), '#cfd8ff');
-label('Sensor de profundidad', new THREE.Vector3(82,6.65,.3), s=>win(s,6.55,6.9,7.55,7.85), '#5ff0ff');
+label({ es:'Proyector', en:'Projector' }, new THREE.Vector3(82,8.35,7), s=>win(s,6.55,6.9,7.55,7.85), '#cfd8ff');
+label({ es:'Sensor de profundidad', en:'Depth sensor' }, new THREE.Vector3(82,6.65,.3), s=>win(s,6.55,6.9,7.55,7.85), '#5ff0ff');
 label('Audio', new THREE.Vector3(87.65,1.75,.7), s=>win(s,6.55,6.9,7.55,7.85), '#e6e6ee');
-label('Software en tiempo real', new THREE.Vector3(101.3,2.35,5.1), s=>win(s,6.55,6.9,7.55,7.85), '#7fb2ff');
-chRooms.forEach((R,i)=>label('Capítulo '+(i+1), new THREE.Vector3(R.g.position.x, 5.1, R.g.position.z), s=>sstep(9.35+i*.06,9.75+i*.06,s), CH_COL[i]));
+label({ es:'Software en tiempo real', en:'Real-time software' }, new THREE.Vector3(101.3,2.35,5.1), s=>win(s,6.55,6.9,7.55,7.85), '#7fb2ff');
+const chLabels = chRooms.map((R,i)=>label({ es:'Capítulo '+(i+1), en:'Chapter '+(i+1) }, new THREE.Vector3(R.g.position.x, 5.3, R.g.position.z), s=>sstep(9.35+i*.06,9.75+i*.06,s), CH_COL[i], false, SCULPT_NAMES[i]));
+chLabels.forEach(L=>L.el.classList.add('lab--ch'));
 
 /* ---------- camera shots ---------- */
 const V = (x,y,z)=>new THREE.Vector3(x,y,z);
@@ -627,14 +761,14 @@ const SHOTS = [
   { p:V(94,2.3,9),    t:V(94,2.85,0), wall:true }, // 6 trans
   { p:V(82,10.5,31),  t:V(82,3.2,0) },    // 7 tech
   { p:V(26,29,36),    t:V(0,0,0) },       // 8 install / proof
-  { p:V(0,19,-29),    t:V(0,1.2,-80), side:8.5, m:{ p:V(-54,15,-46), t:V(-5,13,-83) } },   // 9 tu museo
+  { p:V(0,17,-32),    t:V(0,1.6,-80), side:11, m:()=>chShot() },   // 9 tu museo
 ];
 function fitShot(sh){
   const asp = camera.aspect, tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
   if(sh.wall){ const off = asp>1.15 ? 2.8 : 0; const need = (WALL_W*.5 + off + .7)/(tanH*asp); const z = Math.max(sh.p.z - sh.t.z, need, (WALL_H*.62)/tanH);
     const dy = asp<1 ? -1.6 : 0;
     return { p:V(sh.p.x-off, sh.p.y+dy, sh.t.z+z), t:V(sh.t.x-off, sh.t.y+dy, sh.t.z) }; }
-  if(sh.m && asp<1) return { p:sh.m.p.clone(), t:sh.m.t.clone() };
+  if(sh.m && asp<1) return typeof sh.m==='function' ? sh.m() : { p:sh.m.p.clone(), t:sh.m.t.clone() };
   const k = asp<1 ? lerp(1, 1/asp, .7)*(sh.mk||1) : 1;
   const sx = (sh.side && asp>1.15) ? -sh.side : 0;
   const t = sh.t.clone(); t.x += sx;
@@ -807,7 +941,23 @@ function frame(){
 
   // chapters
   chapters.visible = s > 8.6;
-  if(chapters.visible){ chRooms.forEach((R,i)=>R.set(sstep(9.05+i*.07, 9.65+i*.07, s))); chPath.material.opacity = sstep(9.6,9.95,s)*.9; }
+  if(chapters.visible){
+    chPath.material.opacity = sstep(9.6,9.95,s)*.9;
+    // which room is the visitor pointing at? (idle / touch: a slow guided tour)
+    let pick=-1, bestD=170*170;
+    if(!idle){ SCULPT.forEach((S,i)=>{ v3.set(0,2,0); S.g.localToWorld(v3); v3.project(camera);
+      const dx=(v3.x*.5+.5)*W-px, dy=(-v3.y*.5+.5)*H-py, d=dx*dx+dy*dy; if(d<bestD){ bestD=d; pick=i; } }); }
+    else pick = [0,1,2,3,4,3,2,1][Math.floor(t/3.4)%8];
+    chActive = pick;
+    if(pick>=0) chFocus += (pick - chFocus)*(1-Math.pow(.2,dt));
+    chRooms.forEach((R,i)=>{ const b=sstep(9.05+i*.07, 9.65+i*.07, s); R.set(b); const S=SCULPT[i];
+      S.a += ((i===chActive?1:0) - S.a)*(1-Math.pow(.06,dt));
+      const sb = sstep(.45,1,b); S.b=sb; S.g.visible = sb>.01; S.g.scale.setScalar(1.18*Math.max(.001, i===3 ? 1 : sb));
+      if(S.g.visible) S.up(t, S.a, sb, dt);
+      S.edge.material.opacity = sb*(.5+.5*S.a);
+      R.panelMat.opacity *= (.12+.55*S.a); R.floorGlowMat.opacity *= (1+2.6*S.a); R.edgeMat.opacity *= (.75+.5*S.a);
+      chLabels[i].el.classList.toggle('lab--on', S.a>.5); });
+  }
 
   dustA.rotation.y = t*.01; dustB.position.y = Math.sin(t*.3)*.1;
 
