@@ -413,7 +413,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 /* capa de jade en vivo: si el modulo no carga, la pagina sigue funcionando sin ella */
 let jadeMod = null;
-try{ jadeMod = await import('./jade-live.js?v=10'); }catch(e){ console.warn('[jade] capa en vivo no disponible', e); }
+try{ jadeMod = await import('./jade-live.js?v=19'); }catch(e){ console.warn('[jade] capa en vivo no disponible', e); }
 
 const $ = (q, el=document) => el.querySelector(q);
 const $$ = (q, el=document) => [...el.querySelectorAll(q)];
@@ -451,7 +451,7 @@ let renderer;
 try{ renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' }); }
 catch(e){ document.body.classList.add('no-gl','ready'); throw e; }
 const isMobile = matchMedia('(max-width:760px)').matches || matchMedia('(pointer:coarse)').matches;
-const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.6);
+const DPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.6);
 renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 
@@ -463,6 +463,10 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W*.5, H*.5), 0.8, 0.55, 0.3);
 composer.addPass(bloom); composer.addPass(new OutputPass());
+/* antialias real (MSAA) en el cuadro del compositor: las lineas finas del plano ya no se ven en escalera */
+{ const g = renderer.getContext(); let ms = 0;
+  try{ const a = g.getInternalformatParameter(g.RENDERBUFFER, g.RGBA16F, g.SAMPLES); ms = a && a.length ? Math.min(4, a[0]) : 0; }catch(e){}
+  if(ms >= 2) composer.renderTarget1.samples = composer.renderTarget2.samples = ms; }
 scene.add(new THREE.HemisphereLight('#9fe8c8', '#030504', 0.5));
 const dl = new THREE.DirectionalLight('#ffffff', .55); dl.position.set(8,24,16); scene.add(dl);
 
@@ -875,10 +879,11 @@ function resize(force){ const w=canvas.clientWidth||innerWidth, h=canvas.clientH
   lastW=w; lastH=h; W=w; H=h;
   camera.aspect=W/H; camera.updateProjectionMatrix(); renderer.setSize(W,H,false); composer.setSize(W,H); bloom.resolution.set(W*.5,H*.5); measure(); }
 addEventListener('resize', ()=>resize()); resize(true);
-/* adaptive resolution: drop pixel ratio if the device can't hold ~45 fps */
-let curDPR=DPR, pAcc=0, pN=0, pSkip=150;
-function perf(dt){ if(pSkip>0){ pSkip--; return; } if(document.hidden) return; pAcc+=dt; pN++;
-  if(pN>=90){ const avg=pAcc/pN; pAcc=0; pN=0; if(avg>1/45 && curDPR>.8){ curDPR=Math.max(.8,curDPR-.2); renderer.setPixelRatio(curDPR); composer.setPixelRatio(curDPR); renderer.setSize(W,H,false); composer.setSize(W,H); } } }
+/* adaptive resolution: drop pixel ratio if the device can't hold ~45 fps; never below the CSS pixel, and frames spent compiling the jade shaders don't count */
+const jadeBusy = ()=>{ const j = $('#jl')._jade; return !!(j && !j.dead && j.busy && j.busy()); };
+let curDPR=DPR, pAcc=0, pN=0, pSkip=150; const minDPR=Math.min(1,DPR);
+function perf(dt){ if(pSkip>0){ pSkip--; return; } if(document.hidden) return; if(jadeBusy()){ pAcc=0; pN=0; pSkip=30; return; } pAcc+=dt; pN++;
+  if(pN>=90){ const avg=pAcc/pN; pAcc=0; pN=0; if(avg>1/45 && curDPR>minDPR){ curDPR=Math.max(minDPR,curDPR-.25); renderer.setPixelRatio(curDPR); composer.setPixelRatio(curDPR); renderer.setSize(W,H,false); composer.setSize(W,H); } } }
 new ResizeObserver(measure).observe(document.body);
 
 /* ---------- helpers ---------- */
