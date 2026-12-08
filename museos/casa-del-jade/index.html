@@ -41,6 +41,68 @@
   .lab i{ display:inline-block; width:6px; height:6px; border-radius:99px; margin-right:8px; vertical-align:1px; }
   .lab--big{ font-size:13px; padding:8px 14px; }
   .lab--plain{ background:none; border:none; backdrop-filter:none; -webkit-backdrop-filter:none; color:rgba(255,255,255,.55); font-size:10.5px; }
+  /* jade en vivo: raymarching GLSL por capitulo (jade-live.js), con imagen fija de respaldo */
+  #jl{ position:fixed; left:0; top:0; width:100%; height:100vh; height:100lvh; z-index:1; background:#040605; opacity:0; pointer-events:none; }
+  #jl-still,#jl-gl{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #jl-still{ inset:auto; background:#040605 center/100% 100% no-repeat; }
+  #jl-gl{ opacity:0; }
+  #jl-hud{ position:absolute; right:var(--pad); bottom:24px; display:flex; align-items:center; gap:8px; font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.62); opacity:0; transition:opacity .6s; white-space:pre; }
+  #jl-hud i{ width:7px; height:7px; border-radius:99px; background:var(--jade); box-shadow:0 0 12px var(--jade); animation:pulse 1.6s infinite; }
+  #jl-hud b{ color:#9af0c8; font-weight:700; }
+  @media (max-width:860px){ #jl-hud{ right:auto; left:var(--pad); bottom:auto; top:calc(var(--nav-h) + 4px); font-size:9.5px; } }
+  .wrap + .wrap{ margin-top:clamp(84px,13vh,160px); }
+  .study{ display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(22px,3.4vw,56px); margin-top:clamp(30px,4vw,52px); align-items:center; }
+  .st-view{ position:relative; aspect-ratio:4/3; border-radius:18px; overflow:hidden; background:#040605 url(../media/jade/bead.webp) center/cover no-repeat; border:1px solid rgba(255,255,255,.08); }
+  #st-gl{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .8s; touch-action:pan-y; }
+  #st-gl.on{ opacity:1; } #st-gl.dead{ display:none; }
+  .st-tabs{ position:absolute; left:14px; bottom:14px; display:flex; gap:6px; }
+  .st-tabs button{ all:unset; cursor:pointer; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:9px 14px; border-radius:999px; background:rgba(4,8,6,.6); border:1px solid rgba(255,255,255,.18); color:rgba(255,255,255,.78); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:background .3s, color .3s; }
+  .st-tabs button i{ font-style:normal; color:var(--jade); margin-right:7px; }
+  .st-tabs button.on{ background:#fff; color:#06140d; border-color:#fff; } .st-tabs button.on i{ color:#0a8f5c; }
+  .st-txt{ display:grid; gap:20px; }
+  .st-txt b,.dl b{ display:block; font-size:15px; font-weight:600; letter-spacing:-.01em; }
+  .st-txt span,.dl span{ display:block; font-size:14px; color:rgba(255,255,255,.62); margin-top:4px; line-height:1.5; }
+  #da{ display:block; width:100%; aspect-ratio:21/9; margin-top:clamp(30px,4vw,52px); border-radius:18px; background:#040605; border:1px solid rgba(255,255,255,.08); touch-action:pan-y; }
+  .dl{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:24px; }
+  @media (max-width:760px){ .study{ grid-template-columns:1fr; } #da{ aspect-ratio:4/3; } .dl{ grid-template-columns:1fr 1fr; } .st-tabs button{ padding:8px 11px; font-size:11px; } }
+  /* datos de la visita, app de operacion y etapas */
+  .fine{ font-size:13px; color:rgba(255,255,255,.5); margin:22px 0 0; max-width:660px; line-height:1.55; } .fine b{ color:rgba(255,255,255,.9); font-weight:600; }
+  .num.sub{ margin-top:clamp(40px,6vw,64px); }
+  .dl6{ grid-template-columns:repeat(3,1fr); gap:24px 20px; }
+  .live{ display:inline-flex; align-items:center; gap:8px; color:#9af0c8; font-weight:700; }
+  .live i{ width:7px; height:7px; border-radius:99px; background:var(--jade); box-shadow:0 0 12px var(--jade); animation:pulse 1.6s infinite; }
+  .live em{ font-style:normal; }
+  .hud{ margin-top:clamp(30px,4vw,52px); border-radius:18px; border:1px solid rgba(255,255,255,.1); background:linear-gradient(180deg,rgba(63,220,154,.07),rgba(255,255,255,.02)); padding:clamp(18px,2.4vw,30px); font-variant-numeric:tabular-nums; }
+  .hud-top{ display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 30px; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.5); }
+  .hud-top b{ color:#fff; font-size:16px; letter-spacing:0; margin-left:8px; text-transform:none; }
+  .hud-bars{ display:grid; gap:13px; margin-top:26px; }
+  .hb{ display:grid; grid-template-columns:150px 1fr 56px; align-items:center; gap:14px; font-size:13.5px; color:rgba(255,255,255,.72); }
+  .hb > i{ height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; }
+  .hb u{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--jade),var(--gold)); transition:width .5s var(--ease); }
+  .hb b{ text-align:right; font-weight:600; color:#fff; } .hb.top span{ color:#fff; font-weight:600; }
+  .app{ position:relative; border-radius:18px; border:1px solid rgba(255,255,255,.12); background:#0a0f0d; padding:18px 20px; font-variant-numeric:tabular-nums; transition:opacity .4s; }
+  .app-h{ display:flex; align-items:center; gap:14px; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.5); padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .app-h b{ color:#fff; letter-spacing:.14em; } .app-h .live{ margin-left:auto; }
+  .app.off .live{ color:rgba(255,255,255,.45); } .app.off .live i{ background:rgba(255,255,255,.35); box-shadow:none; animation:none; }
+  .row{ all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-columns:1fr auto 78px; align-items:center; gap:14px; width:100%; padding:13px 2px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .row span{ font-size:14.5px; font-weight:600; } .row small{ display:block; font-size:12.5px; font-weight:400; color:rgba(255,255,255,.5); margin-top:2px; }
+  .vu{ display:flex; align-items:flex-end; gap:3px; height:18px; }
+  .vu u{ width:3px; height:100%; background:var(--jade); border-radius:2px; transform-origin:bottom; animation:vu .9s infinite ease-in-out alternate; }
+  .vu u:nth-child(2){ animation-delay:-.35s; } .vu u:nth-child(3){ animation-delay:-.6s; } .vu u:nth-child(4){ animation-delay:-.15s; } .vu u:nth-child(5){ animation-delay:-.5s; }
+  @keyframes vu{ from{ transform:scaleY(.18); } to{ transform:scaleY(1); } }
+  .row em{ font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#9af0c8; text-align:right; }
+  .row:not(.on) .vu u{ animation:none; transform:scaleY(.12); background:rgba(255,255,255,.3); } .row:not(.on) em{ color:rgba(255,255,255,.4); } .row:not(.on) span{ color:rgba(255,255,255,.55); }
+  .app-f{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:16px; font-size:12.5px; color:rgba(255,255,255,.55); }
+  .app-f button{ all:unset; cursor:pointer; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:999px; background:#fff; color:#06140d; }
+  .app-f b{ color:#9af0c8; font-weight:600; }
+  .app-cap{ position:absolute; right:18px; top:-9px; font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; background:#040605; padding:2px 8px; color:rgba(255,255,255,.45); }
+  .steps{ list-style:none; padding:0; margin:clamp(30px,4vw,52px) 0 0; display:grid; grid-template-columns:repeat(6,1fr); }
+  .steps li{ padding:18px 16px 0 0; border-top:2px solid rgba(255,255,255,.14); }
+  .steps li.f1{ border-top-color:var(--jade); }
+  .steps em{ font-style:normal; display:block; font-size:11px; font-weight:700; letter-spacing:.2em; color:rgba(255,255,255,.45); } .steps .f1 em{ color:var(--jade); }
+  .steps b{ display:block; font-size:15px; font-weight:600; margin-top:8px; letter-spacing:-.01em; }
+  .steps span{ display:block; font-size:13px; color:rgba(255,255,255,.58); margin-top:4px; line-height:1.45; }
+  @media (max-width:860px){ .steps{ grid-template-columns:1fr 1fr; gap:24px 0; } .dl6{ grid-template-columns:1fr 1fr; } .hb{ grid-template-columns:96px 1fr 44px; gap:10px; font-size:12.5px; } .row{ grid-template-columns:1fr auto 66px; gap:10px; } }
   .scrim{ position:fixed; inset:auto 0 0 0; height:55vh; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(4,6,5,0) 0%,rgba(4,6,5,.55) 60%,rgba(4,6,5,.82) 100%); }
 
   header.nav{ position:fixed; inset:0 0 auto 0; z-index:20; height:var(--nav-h); display:flex; align-items:center; gap:22px; padding:0 var(--pad);
@@ -54,7 +116,8 @@
   .nav-links .cta{ color:#06140d; background:#fff; padding:8px 16px; border-radius:999px; font-weight:600; }
   @media (max-width:720px){ .nav-links a:not(.cta), .for{ display:none; } }
 
-  .index{ position:fixed; right:var(--pad); top:50%; transform:translateY(-50%); z-index:15; display:flex; flex-direction:column; gap:12px; }
+  .index{ position:fixed; right:var(--pad); top:50%; transform:translateY(-50%); z-index:15; display:flex; flex-direction:column; gap:12px; transition:opacity .4s; }
+  body.insala .index{ opacity:0; pointer-events:none; }
   .index button{ all:unset; cursor:pointer; display:flex; align-items:center; justify-content:flex-end; gap:10px; font-size:11px; font-weight:600; letter-spacing:.14em; color:rgba(255,255,255,.35); transition:color .4s; }
   .index button span{ opacity:0; transform:translateX(6px); transition:opacity .4s, transform .4s var(--ease); }
   .index button:hover span,.index button.on span{ opacity:1; transform:none; }
@@ -131,6 +194,7 @@
 <body data-brand="airolax">
 <div id="loader"><div>Tallando el jade<i></i></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div id="jl" aria-hidden="true"><div id="jl-still"></div><canvas id="jl-gl"></canvas><div id="jl-hud"><i></i><b>En vivo</b><span></span></div></div>
 <div id="labels" aria-hidden="true"></div>
 <div class="scrim" aria-hidden="true"></div>
 
@@ -182,7 +246,7 @@
     <h2>Más valioso que el oro.</h2>
     <p>Para los mayas, el jade era agua, maíz y aliento de vida. Un mosaico que se arma con la presencia del visitante.</p>
     <div class="tech"><span>Sala inmersiva</span><span>Audio espacial</span></div>
-    <div class="hint">Acércate al mosaico</div>
+    <div class="hint">Mueve el cursor: enciende el templo</div>
   </div></div></section>
 
   <section class="ch" data-shot="4"><div class="panel"><div>
@@ -190,7 +254,7 @@
     <h2>De roca a pieza.</h2>
     <p>Cortar, desbastar, pulir. Una mesa donde el visitante trabaja su propia piedra… y luego lo hace de verdad en el taller.</p>
     <div class="tech"><span>Mesa interactiva</span><span>Tiempo real</span></div>
-    <div class="hint">Pasa el cursor para pulir</div>
+    <div class="hint">Mueve el cursor: la luz atraviesa la piedra</div>
   </div></div></section>
 
   <section class="ch" data-shot="5"><div class="panel"><div>
@@ -206,7 +270,7 @@
     <h2>El jade, hoy.</h2>
     <p>Piezas contemporáneas en vitrinas que responden al visitante. La última sala abre hacia la tienda.</p>
     <div class="tech"><span>Vitrina interactiva</span><span>Espejo digital</span></div>
-    <div class="hint">Señala una pieza</div>
+    <div class="hint">Mueve el cursor: gira las piezas</div>
   </div></div></section>
 
   <section class="ch" data-shot="7"><div class="panel"><div>
@@ -216,6 +280,100 @@
   </div></div></section>
 
   <section class="proof" data-shot="8" id="en-sala">
+    <div class="wrap">
+      <div class="num"><em>Cómo lo hacemos</em><i></i>Tiempo real generativo</div>
+      <h2>No es un video.<br>Es un mundo vivo.</h2>
+      <p class="lead">Cada jade de esta página se calcula cuadro por cuadro, aquí mismo, con código nuestro. En sala, ese mismo código corre en vivo y responde a quien entra.</p>
+      <div class="study">
+        <div class="st-view"><canvas id="st-gl"></canvas>
+          <div class="st-tabs"><button data-mode="1"><i>1</i>Forma</button><button data-mode="2"><i>2</i>Luz</button><button data-mode="0" class="on"><i>3</i>Materia</button></div>
+        </div>
+        <div class="st-txt">
+          <div><b>Forma</b><span>La piedra es una fórmula, no un archivo.</span></div>
+          <div><b>Luz</b><span>Sombras y reflejos calculados al instante.</span></div>
+          <div><b>Materia</b><span>Jade que deja pasar la luz, como el real.</span></div>
+          <div><b>Siempre vigente</b><span>El contenido se actualiza por software: nuevas piezas, nuevas historias.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="num"><em>Data Art Lab</em><i></i>Museo interactivo</div>
+      <h2>Tu cuerpo es la interfaz.</h2>
+      <p class="lead">Más que una exhibición con pantallas: un laboratorio de data art, vivo e interactivo. Cada visitante escribe su propia versión de la historia y sus datos se vuelven materia. <span id="da-cta">Mueve el cursor: tú eres el visitante.</span></p>
+      <canvas id="da" aria-hidden="true"></canvas>
+      <div class="dl">
+        <div><b>Leer</b><span>Cámaras de profundidad leen tu cuerpo, tus gestos y tu voz. Sin botones.</span></div>
+        <div><b>Recordar</b><span>Te registras una vez (QR o pulsera) y cada sala te reconoce, con tu permiso.</span></div>
+        <div><b>Transformar</b><span>Tu movimiento y tus datos se vuelven partículas 3D, colores y mundos.</span></div>
+        <div><b>Conectar</b><span>Las salas se hablan. Te llevas tu propia pieza.</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="num"><em>Datos</em><i></i>Un museo que aprende</div>
+      <h2>Esta página<br>ya te leyó.</h2>
+      <p class="lead">Solo con tu scroll y tu cursor; nada sale de tu navegador. En sala, los sensores hacen lo mismo con cada visitante, de forma anónima.</p>
+      <div class="hud" id="hud">
+        <div class="hud-top"><span class="live"><i></i>Leyendo</span><span>Tu visita<b id="h-time">00:00</b></span><span>Pantallas recorridas<b id="h-scroll">0.0</b></span><span>Interacciones<b id="h-int">0</b></span><span>Capítulo favorito<b id="h-fav">··</b></span></div>
+        <div class="hud-bars">
+          <div class="hb"><span>1 · Origen</span><i><u></u></i><b>0 s</b></div>
+          <div class="hb"><span>2 · Civilización maya</span><i><u></u></i><b>0 s</b></div>
+          <div class="hb"><span>3 · Artesanía</span><i><u></u></i><b>0 s</b></div>
+          <div class="hb"><span>4 · Legado</span><i><u></u></i><b>0 s</b></div>
+          <div class="hb"><span>5 · Diseño</span><i><u></u></i><b>0 s</b></div>
+        </div>
+      </div>
+      <div class="num sub">Lo que recibe el museo</div>
+      <div class="dl dl6">
+        <div><b>Afluencia</b><span>Cuántas personas entran, por hora y por día.</span></div>
+        <div><b>Permanencia</b><span>Cuánto tiempo pasan en cada sala.</span></div>
+        <div><b>Recorridos</b><span>Por dónde caminan y dónde se detienen.</span></div>
+        <div><b>Favoritos</b><span>Qué piezas e historias despiertan más interés.</span></div>
+        <div><b>Idioma</b><span>En qué idioma eligen vivir la visita.</span></div>
+        <div><b>Taller y tienda</b><span>Cuántos terminan el recorrido ahí.</span></div>
+      </div>
+      <p class="fine">Datos anónimos por defecto. Lo personal, solo con permiso del visitante.</p>
+    </div>
+    <div class="wrap">
+      <div class="num"><em>Tecnología</em><i></i>Lo que integramos</div>
+      <h2>Una sola app corre<br>todo el museo.</h2>
+      <p class="lead">Projection mapping, sensores, audio y contenido en tiempo real. Se opera desde una pantalla y lo atendemos a distancia.</p>
+      <div class="study">
+        <div class="app" id="app">
+          <span class="app-cap">Vista ilustrativa</span>
+          <div class="app-h"><b>Jade · Control</b><span class="live"><i></i><em id="app-st">Museo abierto</em></span><span id="app-clock">--:--</span></div>
+          <div class="app-rows">
+            <button class="row on" type="button"><span>1 · Origen<small>Nace bajo presión</small></span><i class="vu"><u></u><u></u><u></u><u></u><u></u></i><em>En vivo</em></button>
+            <button class="row on" type="button"><span>2 · Civilización maya<small>Más valioso que el oro</small></span><i class="vu"><u></u><u></u><u></u><u></u><u></u></i><em>En vivo</em></button>
+            <button class="row on" type="button"><span>3 · Artesanía<small>De roca a pieza</small></span><i class="vu"><u></u><u></u><u></u><u></u><u></u></i><em>En vivo</em></button>
+            <button class="row on" type="button"><span>4 · Legado<small>Guatemala, la fuente</small></span><i class="vu"><u></u><u></u><u></u><u></u><u></u></i><em>En vivo</em></button>
+            <button class="row on" type="button"><span>5 · Diseño<small>El jade, hoy</small></span><i class="vu"><u></u><u></u><u></u><u></u><u></u></i><em>En vivo</em></button>
+          </div>
+          <div class="app-f"><button id="app-all" type="button">Cerrar museo</button><span>Soporte remoto <b>● conectado</b></span></div>
+        </div>
+        <div class="st-txt">
+          <div><b>Projection mapping</b><span>Muros, pisos, maquetas, mesas y vitrinas convertidos en imagen.</span></div>
+          <div><b>Sensores y cámaras de profundidad</b><span>Leen cuerpos y manos, sin contacto.</span></div>
+          <div><b>Audio espacial e iluminación</b><span>Sonido y luz que siguen la historia.</span></div>
+          <div><b>Software en tiempo real</b><span>El contenido cambia sin obra.</span></div>
+          <div><b>App de operación</b><span>Enciende, programa y cambia los shows de las cinco salas.</span></div>
+          <div><b>Mantenimiento remoto</b><span>Monitoreo, soporte y actualizaciones a distancia.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="num"><em>Metodología</em><i></i>Seis etapas</div>
+      <h2>De la primera visita<br>a la apertura.</h2>
+      <p class="lead">Cada pieza se prueba en nuestro estudio antes de llegar a sus salas.</p>
+      <ol class="steps">
+        <li class="f1"><em>01</em><b>Escuchar</b><span>Visitas, colección, público</span></li>
+        <li class="f1"><em>02</em><b>Concepto y guion</b><span>Historia, temas, recorrido</span></li>
+        <li><em>03</em><b>Diseño</b><span>Museografía y experiencias</span></li>
+        <li><em>04</em><b>Prototipo</b><span>Probado en nuestro estudio</span></li>
+        <li><em>05</em><b>Producción</b><span>Contenido, equipo, fabricación</span></li>
+        <li><em>06</em><b>Montaje y apertura</b><span>Ajuste fino, capacitación, soporte remoto</span></li>
+      </ol>
+      <p class="fine"><b>Fase 1 (etapas 01 y 02): 4 a 5 semanas, a precio fijo.</b> Le enviamos la cifra 48 horas después de ver planos y alcances.</p>
+    </div>
     <div class="wrap">
       <div class="num">Ya lo hicimos<i></i>Museo Descubre · 2019–2020</div>
       <h2>Del boceto a la sala.</h2>
@@ -253,9 +411,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+/* capa de jade en vivo: si el modulo no carga, la pagina sigue funcionando sin ella */
+let jadeMod = null;
+try{ jadeMod = await import('./jade-live.js?v=10'); }catch(e){ console.warn('[jade] capa en vivo no disponible', e); }
 
 const $ = (q, el=document) => el.querySelector(q);
 const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+let jadeUpdate = ()=>0;
+if(jadeMod){ try{ jadeUpdate = jadeMod.mountLayer(); jadeMod.mountStudy(); jadeMod.mountData(); jadeMod.mountStats(); }catch(e){ console.warn('[jade]', e); jadeUpdate = ()=>0; } }
+if(matchMedia('(pointer:coarse)').matches){ $$('.hint').forEach(h=>{ const m = h.textContent.match(/cursor[^:]*:\s*(.+)$/i); if(m) h.textContent = m[1][0].toUpperCase()+m[1].slice(1); }); const c = $('#da-cta'); if(c) c.textContent = 'Toca el mapa: tú eres el visitante.'; }
 let W = innerWidth, H = innerHeight;
 $('#year').textContent = new Date().getFullYear();
 
@@ -725,7 +889,7 @@ const tileWorld = V(0,0,0); const _c = new THREE.Color();
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock(); const tmpP=V(0,0,0), tmpT=V(0,0,0), camT=V(0,0,0);
-let first=true, polishT=0;
+let first=true, polishT=0, wasCovered=false;
 const proof = $('#en-sala');
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -744,7 +908,11 @@ function frame(){
   idxBtns.forEach((b,j)=>{ const k=+b.dataset.go; const kn = idxBtns[j+1] ? +idxBtns[j+1].dataset.go : 99; b.classList.toggle('on', s>=k-.5 && s<kn-.5); });
 
   const pr = proof.getBoundingClientRect();
-  if(pr.top <= 0 && pr.bottom >= H && !first) return;
+  const covered = pr.top <= 0 && pr.bottom >= H;
+  const JA = jadeUpdate(s, mx, my, t, covered);
+  if(covered !== wasCovered){ wasCovered = covered; document.body.classList.toggle('insala', covered); }
+  labelsEl.style.opacity = (1-JA).toFixed(2);
+  if((covered || JA > .995) && !first) return;
 
   // camera
   const A = fitShot(SHOTS[sections[segK].dataset.shot|0]);
