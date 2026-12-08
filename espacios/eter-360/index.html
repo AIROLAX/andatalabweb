@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ÉTER 360 · Elementos · Andata Lab</title>
+<meta name="description" content="ÉTER 360 for Elementos Immersive Spa. Two options for the side walls, in 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050506;color:#fff;font-family:Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl.drag{cursor:grabbing}
+.ui{position:fixed;z-index:5;pointer-events:none}
+.ui *{pointer-events:auto}
+.top{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 26px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.brand img{width:22px;height:22px}
+.brand b{font-size:12px;font-weight:600;letter-spacing:.16em}
+.brand span{font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.55);margin-left:10px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:3px;backdrop-filter:blur(10px)}
+button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+.seg button{font-size:13px;font-weight:500;padding:7px 15px;border-radius:99px;color:rgba(255,255,255,.72);white-space:nowrap}
+.seg button.on{background:#fff;color:#0B0B0D;font-weight:600}
+.snd{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:10px 17px;border-radius:99px;background:#fff;color:#0B0B0D;white-space:nowrap}
+.snd.on{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.3);padding:9px 16px}
+.snd i{display:flex;align-items:flex-end;gap:2px;height:13px}
+.snd i u{display:block;width:3px;height:30%;background:currentColor;border-radius:2px}
+.hd{top:74px;left:26px;max-width:420px}
+.hd h1{font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.08}
+.hd p{font-size:15px;color:rgba(255,255,255,.66);margin-top:9px;line-height:1.4}
+.lab{bottom:30px;max-width:340px;transition:opacity .3s}
+.lab.a{left:26px}.lab.b{right:26px;text-align:right}
+.lab em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:600;background:#fff;color:#0B0B0D;border-radius:99px;padding:4px 12px}
+.lab h2{font-size:25px;font-weight:600;letter-spacing:-.025em;margin-top:10px;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.lab p{font-size:14.5px;color:rgba(255,255,255,.78);margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.lab dl{display:flex;gap:22px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.25)}
+.lab.b dl{justify-content:flex-end}
+.lab dt{font-size:12px;color:rgba(255,255,255,.6)}
+.lab dd{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:1px}
+#bar{position:fixed;z-index:6;top:0;bottom:0;width:44px;margin-left:-22px;left:50%;cursor:ew-resize;touch-action:none;outline:none}
+#bar:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.55)}
+#bar s{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;box-shadow:0 4px 22px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+#bar s svg{width:22px;height:22px}
+#bar:focus-visible s{outline:3px solid #6ea8ff;outline-offset:3px}
+#bar b{position:absolute;top:calc(50% - 60px);font-size:12px;font-weight:700;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5)}
+#bar b.l{right:30px}#bar b.r{left:30px}
+.tip{left:50%;bottom:34px;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.7);text-align:center;white-space:nowrap}
+.tip span{display:block;margin-top:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+#load{position:fixed;inset:0;z-index:20;background:#050506;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.18em;color:rgba(255,255,255,.6);transition:opacity .8s}
+#load.off{opacity:0;pointer-events:none}
+@media (max-width:860px){
+  .top{padding:14px 14px}.brand span{display:none}
+  .hd{top:104px;left:14px;right:14px}.hd h1{font-size:24px}.hd p{font-size:13px}
+  .lab{bottom:62px;max-width:46vw}.lab.a{left:14px}.lab.b{right:14px}
+  .lab h2{font-size:16px}.lab p{display:none}.lab dl{gap:12px;margin-top:8px;padding-top:8px;flex-wrap:wrap}.lab dd{font-size:14px}.lab dt{font-size:10.5px}
+  .tip{bottom:14px;font-size:11.5px}.tip span{display:none}
+  .seg button{padding:6px 11px;font-size:12px}.snd{font-size:12px;padding:8px 13px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="load">LOADING YOUR ROOM</div>
+
+<div class="ui top">
+  <a class="brand" href="https://www.andatalab.com/" aria-label="Andata Lab"><img src="logo.png" alt=""><b>ANDATA LAB</b><span>ELEMENTOS · ÉTER 360</span></a>
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="View"><button id="vRoom" class="on">The room</button><button id="vGuest">Guest view</button></div>
+    <button class="snd" id="snd" aria-pressed="false"><i><u></u><u></u><u></u></i><span>Turn sound on</span></button>
+  </div>
+</div>
+<div class="ui hd"><h1>Your room,<br>two options</h1><p>Drag the line to compare. The image moves with the music, live.</p></div>
+
+<div id="bar" role="slider" tabindex="0" aria-label="Compare option A and option B" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><b class="l">A</b><b class="r">B</b><s><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></s></div>
+
+<div class="ui lab a"><em>Option A</em><h2>Your two projectors</h2><p>They cover the front part of the side walls.</p><dl><div><dt>Total image</dt><dd>31 m²</dd></div><div><dt>Equipment</dt><dd>≈ $7,000</dd></div></dl></div>
+<div class="ui lab b"><em>Option B</em><h2>Two more new projectors</h2><p>The side walls are covered from end to end.</p><dl><div><dt>Total image</dt><dd>39 m²</dd></div><div><dt>Equipment</dt><dd>≈ $9,300</dd></div></dl></div>
+<div class="ui tip">Drag anywhere to look around<span>Concept visualization · © 2026 Andata Lab</span></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+// ───────── the real room, in metres (x: left→right, y: back→front wall, z: up) ─────────
+const X = 4.20, Y = 4.52, Z = 2.45, BAND = 0.50, CHAIR_X = [1.55, 2.65], CHAIR_Y0 = 2.20;
+const T = (p) => new THREE.Vector3(p[0] - X / 2, p[2], Y / 2 - p[1]);       // room point  → scene
+const TV = (p) => new THREE.Vector3(p[0], p[2], -p[1]);                      // room vector → scene
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a) => { const l = Math.hypot(...a); return a.map(c => c / l); };
+const rad = (d) => d * Math.PI / 180;
+const NEW = { tr: .496, asp: 16 / 9, o0: .16, o1: 1.16, body: [.274, .216, .114] };   // the new projectors
+const OWN = { tr: .25, asp: 1.6, o0: .17, o1: 1.17 };                                   // the two the spa already has
+function ceilUnit(lens, yaw, pitch, to) { const a = rad(yaw), p = rad(pitch); const ax = [Math.sin(a) * Math.cos(p), Math.cos(a) * Math.cos(p), Math.sin(p)], v = [Math.sin(a) * Math.sin(p), Math.cos(a) * Math.sin(p), -Math.cos(p)]; return { ...NEW, lens, a: ax, v, h: norm(cross(ax, v)), to, hang: true }; }
+function floorUnit(lens, tilt, to) { const t = rad(tilt); const a = [0, Math.sin(t), Math.cos(t)], v = [0, Math.cos(t), -Math.sin(t)]; return { ...NEW, lens, a, v, h: norm(cross(a, v)), to, stand: true }; }
+function sideUnit(right) { const d = .6625, w = d / OWN.tr, h = w / OWN.asp; const a = [right ? 1 : -1, 0, 0], v = [0, 0, 1]; return { ...OWN, lens: [right ? X - d : d, Y - w / 2, Z - OWN.o1 * h], a, v, h: cross(a, v), to: right ? 'right' : 'left', own: true }; }
+const COMMON = [floorUnit([2.10, .20, .95], 20, 'ceiling'), ceilUnit([2.10, 1.15, 2.36], 0, 14, 'front')];
+const OPT_A = [sideUnit(false), sideUnit(true)];
+const OPT_B = [ceilUnit([1.40, 1.15, 2.31], 80, 13.5, 'right'), ceilUnit([X - 1.40, 1.15, 2.31], -80, 13.5, 'left')];
+const SURF = {   // origin, u, length, v, length, normal into the room
+  ceiling: [[0, 0, Z], [1, 0, 0], X, [0, 1, 0], Y, [0, 0, -1]], front: [[0, Y, 0], [1, 0, 0], X, [0, 0, 1], Z, [0, -1, 0]],
+  left: [[0, 0, 0], [0, 1, 0], Y, [0, 0, 1], Z, [1, 0, 0]], right: [[X, 0, 0], [0, 1, 0], Y, [0, 0, 1], Z, [-1, 0, 0]], back: [[0, 0, 0], [1, 0, 0], X, [0, 0, 1], Z, [0, 1, 0]] };
+function beamCorners(p) {   // where the four corners of the picture land
+  const W = 1 / p.tr, H = W / p.asp, out = [];
+  for (const [s, t] of [[-.5, p.o0], [.5, p.o0], [.5, p.o1], [-.5, p.o1]]) {
+    const d = [0, 1, 2].map(i => p.a[i] + s * W * p.h[i] + t * H * p.v[i]);
+    const [ax, val] = { ceiling: [2, Z], front: [1, Y], left: [0, 0], right: [0, X] }[p.to];
+    const k = (val - p.lens[ax]) / d[ax]; const q = add(p.lens, d, k > 0 ? k : 50);
+    q[0] = Math.min(X, Math.max(0, q[0])); q[1] = Math.min(Y, Math.max(0, q[1])); q[2] = Math.min(Z, Math.max(p.to === 'ceiling' ? 0 : BAND, q[2])); out.push(q);
+  }
+  return out;
+}
+
+// ───────── renderer ─────────
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.setClearColor(0x050506, 1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(46, 1, .05, 120);
+const U = { uTime: { value: 0 }, uBass: { value: 0 }, uMid: { value: .3 }, uHigh: { value: .2 }, uPhase: { value: 0 }, uOpt: { value: 0 } };
+
+// ───────── the projected world: one seamless image, mapped by direction from the guests ─────────
+const VERT = `varying vec2 vUv; varying vec3 vP; void main(){ vUv = uv; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+const FRAG = `precision highp float;
+uniform sampler2D mA, mB; uniform float uOpt, uTime, uBass, uMid, uHigh, uPhase; varying vec2 vUv; varying vec3 vP;
+const vec3 C = vec3(0., 1.0, -.30);
+float hash(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float fbm(vec3 p){ float a = .5, s = 0.; for(int i = 0; i < 5; i++){ s += a * noise(p); p = p * 2.02 + vec3(1.7, 9.2, 3.1); a *= .5; } return s; }
+vec3 ramp(float x){ x = clamp(x, 0., 1.); vec3 c = vec3(1., .93, .78);
+  c = mix(c, vec3(1., .58, .16), smoothstep(.0, .07, x)); c = mix(c, vec3(.95, .26, .12), smoothstep(.07, .17, x));
+  c = mix(c, vec3(.08, .85, .68), smoothstep(.17, .30, x)); c = mix(c, vec3(.10, .48, 1.), smoothstep(.30, .46, x));
+  c = mix(c, vec3(.45, .26, 1.), smoothstep(.46, .70, x)); c = mix(c, vec3(.10, .12, .60), smoothstep(.70, 1., x)); return c; }
+vec3 world(vec3 d){
+  float t = uTime; vec3 q = d * 1.7 + vec3(0., t * .02, t * .015);
+  float w1 = fbm(q), w2 = fbm(q * 2.6 + vec3(w1 * 1.8) + 7.3);
+  float r = acos(clamp(-d.z, -1., 1.)) / 3.14159265;
+  float rw = r + (w1 - .5) * (.16 + .24 * uMid) + (w2 - .5) * .05;
+  vec3 base = ramp(rw + .04 * sin(t * .07) + .06 * uMid);
+  float ph = rw * 16. - uPhase;
+  float f = fract(ph), l1 = exp(-pow(min(f, 1. - f) / .045, 2.));
+  float g = fract(ph * 5.), l2 = exp(-pow(min(g, 1. - g) / .10, 2.));
+  float az = atan(d.y, d.x) / 6.2831853, h = fract(az * 48. + (w2 - .5) * 1.6), l3 = exp(-pow(min(h, 1. - h) / .07, 2.));
+  vec3 col = base * (.07 + .55 * w2 * w2) + base * l1 * (1.0 + 1.2 * uBass) + base * l2 * .20 + base * l3 * .13 * smoothstep(.03, .14, r);
+  col += vec3(1., .9, .7) * exp(-r * r * 340.) * (.65 + 1.1 * uBass) + vec3(1., .6, .25) * exp(-r * r * 46.) * (.16 + .30 * uBass);
+  vec3 s = d * 70., id = floor(s); float hs = hash(id);
+  float st = step(.984 - .012 * uHigh, hs) * smoothstep(.24, 0., length(fract(s) - .5)) * (.5 + .5 * sin(t * 3. + hs * 40.));
+  return col + vec3(.9, .95, 1.) * st * (1.0 + 5. * uHigh);
+}
+void main(){
+  float m = mix(texture2D(mA, vUv).r, texture2D(mB, vUv).r, uOpt);
+  vec3 col = vec3(.010, .010, .012) + vec3(.020, .012, .006) * (.4 + uBass);
+  if(m > .004) col += world(normalize(vP - C)) * m * m;
+  gl_FragColor = vec4(col, 1.);
+}`;
+const mgr = new THREE.LoadingManager(); const TL = new THREE.TextureLoader(mgr);
+const tex = (f) => { const t = TL.load('maps/' + f + '.jpg'); t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
+function wall(name, lit) {
+  const [o, u, ul, v, vl, n] = SURF[name];
+  const P = [o, add(o, u, ul), add(add(o, u, ul), v, vl), add(o, v, vl)].map(T);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P.flatMap(p => [p.x, p.y, p.z]), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
+  const nn = new THREE.Vector3().crossVectors(P[1].clone().sub(P[0]), P[2].clone().sub(P[0]));
+  g.setIndex(nn.dot(TV(n)) > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]);
+  const m = lit ? new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...U, mA: { value: tex('a_' + name) }, mB: { value: tex('b_' + name) } } }) : new THREE.MeshBasicMaterial({ color: 0x030304 });
+  return new THREE.Mesh(g, m);
+}
+
+// ───────── things in the room ─────────
+const M = {
+  dark: new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: .5, metalness: .2 }), seat: new THREE.MeshStandardMaterial({ color: 0x1b1a19, roughness: .75 }),
+  body: new THREE.MeshStandardMaterial({ color: 0x2b2826, roughness: .8 }), unit: new THREE.MeshStandardMaterial({ color: 0xd8d8d6, roughness: .4 }),
+  own: new THREE.MeshStandardMaterial({ color: 0x9a9a9c, roughness: .45 }), lens: new THREE.MeshBasicMaterial({ color: 0xcfe0ff }),
+  beam: new THREE.MeshBasicMaterial({ color: 0x9fc0ff, transparent: true, opacity: .017, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+};
+function box(c, ex, ey, size, mat, r = 0) {   // centre, two unit axes (room), size along ex / ey / ex×ey
+  const g = r ? new RoundedBoxGeometry(size[0], size[1], size[2], 3, r) : new THREE.BoxGeometry(...size), m = new THREE.Mesh(g, mat);
+  m.position.copy(T(c)); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(TV(ex), TV(ey), TV(cross(ex, ey)))); return m;
+}
+const AX = [1, 0, 0], AY = [0, 1, 0];
+function slab(a, b, w, t, mat) { const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d); return box(add(a, d, .5), AX, norm(d), [w, L + .04, t], mat, Math.min(.045, t * .45)); }
+function projector(p) {
+  const g = new THREE.Group();
+  if (p.own) {     // low, wide unit on a short stand, close to the wall
+    const c = [p.lens[0] + p.a[0] * .0925, p.lens[1], p.lens[2] - .047], zt = c[2] - .045;
+    g.add(box(c, AX, AY, [.318, .381, .09], M.own, .012), box([c[0], c[1], zt / 2], AX, AY, [.28, .34, zt], M.dark, .012));
+  } else {
+    const c = add(p.lens, p.a, -p.body[1] / 2); g.add(box(c, p.h, p.a, p.body, M.unit, .014));
+    if (p.stand) g.add(box([p.lens[0], p.lens[1], .365], AX, AY, [.28, .24, .73], M.dark, .012));
+    if (p.hang) g.add(box([c[0], c[1], (c[2] + Z) / 2 + .03], AX, AY, [.03, .03, Z - c[2] - .05], M.dark));
+  }
+  const l = new THREE.Mesh(new THREE.SphereGeometry(.028, 16, 12), M.lens); l.position.copy(T(p.lens)); g.add(l);
+  const q = beamCorners(p).map(T), L = T(p.lens), pos = [];
+  for (let i = 0; i < 4; i++) pos.push(L.x, L.y, L.z, q[i].x, q[i].y, q[i].z, q[(i + 1) % 4].x, q[(i + 1) % 4].y, q[(i + 1) % 4].z);
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); const bm = new THREE.Mesh(bg, M.beam); bm.renderOrder = 3; g.add(bm);
+  return g;
+}
+function buildRoom() {
+  const R = new THREE.Group(), A = new THREE.Group(), B = new THREE.Group(); A.name = 'A'; B.name = 'B';
+  for (const s of ['front', 'left', 'right', 'ceiling']) R.add(wall(s, true));
+  R.add(wall('back', false));
+  for (const cx of CHAIR_X) {
+    const y = CHAIR_Y0, pr = [[cx, y, .98], [cx, y + .22, .86], [cx, y + .82, .50], [cx, y + 1.27, .72], [cx, y + 1.72, .60]];
+    R.add(slab(pr[0], pr[1], .34, .11, M.seat), slab(pr[1], pr[2], .56, .12, M.seat), slab(pr[2], pr[3], .56, .12, M.seat), slab(pr[3], pr[4], .50, .10, M.seat));
+    R.add(box([cx, y + .92, .21], AX, AY, [.34, .60, .42], M.dark, .03));
+    const hd = new THREE.Mesh(new THREE.SphereGeometry(.105, 24, 16), M.body); hd.position.copy(T([cx, y + .10, 1.12])); R.add(hd);
+    R.add(slab([cx, y + .26, 1.0], [cx, y + .82, .68], .44, .20, M.body), slab([cx, y + .82, .68], [cx, y + 1.27, .88], .36, .16, M.body), slab([cx, y + 1.27, .88], [cx, y + 1.68, .76], .32, .13, M.body));
+  }
+  for (const [sx, sy] of [[.16, .16], [X - .16, .16], [.16, Y - .16], [X - .16, Y - .16]]) R.add(box([sx, sy, .13], norm([1, 1, 0]), norm([-1, 1, 0]), [.16, .16, .26], M.dark, .01));
+  COMMON.forEach(p => R.add(projector(p))); OPT_A.forEach(p => A.add(projector(p))); OPT_B.forEach(p => B.add(projector(p)));
+  R.add(A, B); return R;
+}
+const room = buildRoom(), mirror = room.clone(true); mirror.scale.y = -1; scene.add(room, mirror);
+const groups = { A: [room.getObjectByName('A'), mirror.getObjectByName('A')], B: [room.getObjectByName('B'), mirror.getObjectByName('B')] };
+// glossy black floor: the mirrored room shows through it
+const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshBasicMaterial({ color: 0x040405, transparent: true, opacity: .90, depthWrite: false }));
+floor.rotation.x = -Math.PI / 2; floor.renderOrder = 2; scene.add(floor);
+// the edges of the room
+{ const c = [[0, 0, 0], [X, 0, 0], [X, Y, 0], [0, Y, 0], [0, 0, Z], [X, 0, Z], [X, Y, Z], [0, Y, Z]].map(T), e = [0, 1, 1, 2, 2, 3, 3, 0, 4, 5, 5, 6, 6, 7, 7, 4, 0, 4, 1, 5, 2, 6, 3, 7];
+  const g = new THREE.BufferGeometry().setFromPoints(e.map(i => c[i])); const ln = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .16 })); ln.renderOrder = 4; scene.add(ln); }
+// light that the image throws back on the guests
+const lFront = new THREE.PointLight(0xffa050, 5, 9, 1.6); lFront.position.copy(T([X / 2, Y - .5, 1.5]));
+const lTop = new THREE.PointLight(0x40c0d8, 3, 8, 1.6); lTop.position.copy(T([X / 2, 3.0, Z - .2]));
+const lL = new THREE.PointLight(0x3a7dff, 2, 7, 1.6); lL.position.copy(T([.25, 2.6, 1.5]));
+const lR = new THREE.PointLight(0x3a7dff, 2, 7, 1.6); lR.position.copy(T([X - .25, 2.6, 1.5]));
+scene.add(lFront, lTop, lL, lR, new THREE.HemisphereLight(0x8090b0, 0x000000, .12));
+
+// ───────── split render: left of the line = option A, right = option B, same camera ─────────
+let split = .5, side = 1;
+function setOpt(o) { U.uOpt.value = o; groups.A.forEach(g => g.visible = o === 0); groups.B.forEach(g => g.visible = o === 1); const k = o ? 1 : .45; lL.intensity = side * k; lR.intensity = side * k; }
+class SplitPass extends Pass {
+  constructor() { super(); this.needsSwap = false; }
+  render(r, wb, rb) {
+    const w = rb.width, h = rb.height, sx = Math.round(w * split), ac = r.autoClear; r.autoClear = false; rb.scissorTest = true;
+    if (sx > 0) { rb.scissor.set(0, 0, sx, h); r.setRenderTarget(rb); r.clear(); setOpt(0); r.render(scene, camera); }
+    if (sx < w) { rb.scissor.set(sx, 0, w - sx, h); r.setRenderTarget(rb); r.clear(); setOpt(1); r.render(scene, camera); }
+    rb.scissorTest = false; r.autoClear = ac;
+  }
+}
+const gl = renderer.getContext(); let ms = 0; try { const a = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES); ms = a && a.length ? Math.min(4, a[0]) : 0; } catch (e) {}
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: ms }));
+const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .32, .6, .78);
+composer.addPass(new SplitPass()); composer.addPass(bloom); composer.addPass(new OutputPass());
+let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+function resize() { const w = innerWidth, h = innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); composer.setPixelRatio(dpr); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+// ───────── camera: look around the room, or lie down as a guest ─────────
+const V = { mode: 'room', az: .44, pol: 1.20, dist: 8.6, yaw: 0, pitch: .42, idle: 0 };
+const tgt = T([X / 2, Y / 2 + .1, 1.12]), eye = T([X / 2, CHAIR_Y0 + .16, 1.14]), look = tgt.clone(); let fov = 46;
+function cam(dt, t) {
+  let p, l, f;
+  if (V.mode === 'room') { const az = V.az + .14 * Math.sin(t * .13) * Math.min(1, V.idle / 3), d = V.dist * Math.max(1, 1.12 / camera.aspect);
+    p = new THREE.Vector3(Math.sin(V.pol) * Math.sin(az), Math.cos(V.pol), Math.sin(V.pol) * Math.cos(az)).multiplyScalar(d).add(tgt); l = tgt; f = 40; }
+  else { p = eye; l = new THREE.Vector3(Math.sin(V.yaw) * Math.cos(V.pitch), Math.sin(V.pitch), -Math.cos(V.yaw) * Math.cos(V.pitch)).add(eye); f = camera.aspect < 1 ? 112 : 96; }
+  const k = 1 - Math.exp(-dt * 5); camera.position.lerp(p, k); look.lerp(l, k); fov += (f - fov) * k; camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(look);
+}
+const ptr = new Map(); let pinch = 0;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); canvas.classList.add('drag'); V.idle = 0; hint = false; });
+canvas.addEventListener('pointermove', e => { const a = ptr.get(e.pointerId); if (!a) return; const dx = e.clientX - a[0], dy = e.clientY - a[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]); V.idle = 0;
+  if (ptr.size === 2) { const [p, q] = [...ptr.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) V.dist = Math.min(11, Math.max(3.2, V.dist * pinch / d)); pinch = d; return; }
+  if (V.mode === 'room') { V.az = Math.min(2.5, Math.max(-2.5, V.az - dx * .005)); V.pol = Math.min(1.53, Math.max(.2, V.pol - dy * .004)); }
+  else { V.yaw = Math.min(2.0, Math.max(-2.0, V.yaw - dx * .004)); V.pitch = Math.min(1.4, Math.max(-.25, V.pitch + dy * .004)); } });
+const up = e => { ptr.delete(e.pointerId); pinch = 0; if (!ptr.size) canvas.classList.remove('drag'); };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); V.dist = Math.min(11, Math.max(3.2, V.dist * Math.exp(e.deltaY * .001))); V.idle = 0; }, { passive: false });
+const bR = document.getElementById('vRoom'), bG = document.getElementById('vGuest');
+function setMode(m) { V.mode = m; bR.classList.toggle('on', m === 'room'); bG.classList.toggle('on', m === 'guest'); document.querySelector('.tip').firstChild.textContent = m === 'room' ? 'Drag anywhere to look around' : 'This is what your guests see. Drag to look around'; }
+bR.onclick = () => setMode('room'); bG.onclick = () => setMode('guest');
+
+// ───────── the line ─────────
+const bar = document.getElementById('bar'); let hint = true, grab = false;
+function setSplit(s) { split = Math.min(.985, Math.max(.015, s)); bar.style.left = (split * 100) + '%'; bar.setAttribute('aria-valuenow', Math.round(split * 100));
+  document.querySelector('.lab.a').style.opacity = split < .16 ? .25 : 1; document.querySelector('.lab.b').style.opacity = split > .84 ? .25 : 1; }
+bar.addEventListener('pointerdown', e => { bar.setPointerCapture(e.pointerId); grab = true; hint = false; e.preventDefault(); });
+bar.addEventListener('pointermove', e => { if (grab) setSplit(e.clientX / innerWidth); });
+bar.addEventListener('pointerup', () => grab = false); bar.addEventListener('pointercancel', () => grab = false);
+bar.addEventListener('keydown', e => { const d = { ArrowLeft: -.03, ArrowRight: .03, Home: -1, End: 1 }[e.key]; if (d) { hint = false; setSplit(split + d); e.preventDefault(); } });
+
+// ───────── sound: a soft generative piece, and the three layers the image listens to ─────────
+let ac = null, an = null, fd = null, master = null, soundOn = false; const lv = { bass: 0, mid: .3, high: .2 };
+function startAudio() {
+  ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0;
+  const comp = ac.createDynamicsCompressor(); an = ac.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .78; fd = new Uint8Array(an.frequencyBinCount);
+  master.connect(comp); comp.connect(an); an.connect(ac.destination);
+  const dl = ac.createDelay(1.5), fb = ac.createGain(), dlp = ac.createBiquadFilter(); dl.delayTime.value = .43; fb.gain.value = .52; dlp.type = 'lowpass'; dlp.frequency.value = 2600;
+  dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(master);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = .6; lp.connect(master); lp.connect(dl);
+  const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .045; lg.gain.value = 380; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+  [110, 164.81, 220, 261.63, 329.63, 493.88].forEach((f, i) => { for (const [type, det] of [['sine', -5], ['triangle', 6]]) {
+    const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lgn = ac.createGain(); o.type = type; o.frequency.value = f; o.detune.value = det;
+    g.gain.value = i === 5 ? .012 : .034; l.frequency.value = .05 + .017 * i + (det > 0 ? .01 : 0); lgn.gain.value = g.gain.value * .7; l.connect(lgn); lgn.connect(g.gain); o.connect(g); g.connect(lp); o.start(); l.start(); } });
+  const beat = () => { if (!soundOn) return; const t = ac.currentTime + .05; for (const [dt, v] of [[0, .55], [.30, .34]]) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(74, t + dt); o.frequency.exponentialRampToValueAtTime(44, t + dt + .22);
+      g.gain.setValueAtTime(0, t + dt); g.gain.linearRampToValueAtTime(v, t + dt + .02); g.gain.exponentialRampToValueAtTime(.001, t + dt + .5); o.connect(g); g.connect(master); o.start(t + dt); o.stop(t + dt + .6); } setTimeout(beat, 1700); };
+  const NOTES = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1318.5];
+  const chime = () => { if (!soundOn) return; const t = ac.currentTime + .05, f = NOTES[Math.floor(Math.random() * NOTES.length)], pn = ac.createStereoPanner(); pn.pan.value = Math.random() * 1.6 - .8; pn.connect(master); pn.connect(dl);
+    for (const [m, v] of [[1, .075], [2.01, .02], [3.0, .008]]) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0005, t + 2.6 / m); o.connect(g); g.connect(pn); o.start(t); o.stop(t + 2.8); }
+    setTimeout(chime, 500 + Math.random() * 2100); };
+  ac._go = () => { beat(); setTimeout(chime, 900); };
+}
+const sb = document.getElementById('snd'), sbars = sb.querySelectorAll('u');
+sb.onclick = async () => { soundOn = !soundOn; if (soundOn) { if (!ac) startAudio(); await ac.resume(); master.gain.cancelScheduledValues(ac.currentTime); master.gain.linearRampToValueAtTime(.85, ac.currentTime + 1.6); ac._go(); }
+  else { master.gain.cancelScheduledValues(ac.currentTime); master.gain.linearRampToValueAtTime(0, ac.currentTime + .4); setTimeout(() => { if (!soundOn) ac.suspend(); }, 500); }
+  sb.classList.toggle('on', soundOn); sb.setAttribute('aria-pressed', soundOn); sb.querySelector('span').textContent = soundOn ? 'Sound on' : 'Turn sound on'; };
+const nLo = [1, 1, 1], nHi = [0, 0, 0];
+function nrm(i, x, dt) { nLo[i] = Math.min(x, nLo[i] + dt * [.30, .05, .12][i]); nHi[i] = Math.max(x, nHi[i] - dt * .04); return Math.min(1, Math.max(0, (x - nLo[i]) / (nHi[i] - nLo[i] + .04))); }
+function listen(dt, t) {
+  let b, m, h;
+  if (soundOn && an) { an.getByteFrequencyData(fd); const hz = ac.sampleRate / an.fftSize, avg = (a, z) => { let s = 0, n = 0; for (let i = Math.max(1, Math.round(a / hz)); i <= Math.round(z / hz); i++) { s += fd[i]; n++; } return s / n / 255; };
+    b = Math.pow(nrm(0, avg(30, 95), dt), 1.6); m = .15 + .8 * nrm(1, avg(180, 900), dt); h = nrm(2, avg(1000, 5000), dt); }
+  else { const c = (t % 1.7) / 1.7; b = .75 * Math.exp(-c * 7) + .4 * Math.exp(-Math.max(0, c - .18) * 9) * (c > .18); m = .38 + .22 * Math.sin(t * .31) + .1 * Math.sin(t * .83); h = .22 + .2 * Math.max(0, Math.sin(t * .57 + 1)) + .25 * Math.pow(Math.max(0, Math.sin(t * 1.9)), 12); }
+  const k = (up, dn, cur, x) => cur + (x - cur) * (1 - Math.exp(-dt * (x > cur ? up : dn)));
+  lv.bass = k(30, 5, lv.bass, b); lv.mid = k(6, 3, lv.mid, m); lv.high = k(20, 4, lv.high, h);
+  U.uBass.value = lv.bass; U.uMid.value = lv.mid; U.uHigh.value = lv.high; U.uPhase.value += dt * (.20 + 1.7 * lv.bass);
+  lFront.intensity = 3 + 6 * lv.bass; lTop.intensity = 2 + 3 * lv.mid; side = 1.4 + 2.2 * lv.mid;
+  sbars[0].style.height = (25 + 75 * lv.bass) + '%'; sbars[1].style.height = (25 + 75 * lv.mid) + '%'; sbars[2].style.height = (25 + 75 * lv.high) + '%';
+}
+
+// ───────── loop ─────────
+const clock = new THREE.Clock(); let slow = 0, frames = 0, t0 = 0, started = false, fpsNow = 0;
+function frame() {
+  requestAnimationFrame(frame); const dt = Math.min(.1, clock.getDelta()), t = clock.elapsedTime; U.uTime.value = t; V.idle += dt;
+  if (hint && t > 1.2) { const a = t - 1.2; if (a < 3.2) setSplit(.5 + .16 * Math.sin(a / 3.2 * Math.PI * 2) * Math.sin(a / 3.2 * Math.PI)); else { hint = false; setSplit(.5); } }
+  listen(dt, t); cam(dt, t); composer.render(dt);
+  frames++; if (t - t0 > 2) { const fps = frames / (t - t0); fpsNow = fps; frames = 0; t0 = t; if (started && fps < 33 && dpr > 1 && !document.hidden) { if (++slow >= 2) { dpr = Math.max(1, dpr - .25); slow = 0; resize(); } } else slow = 0; started = true; }
+}
+camera.position.copy(T([X / 2 + 3, -6, 3.2])); setSplit(.5);
+mgr.onLoad = () => { document.getElementById('load').classList.add('off'); frame(); };
+mgr.onError = (u) => console.error('missing', u);
+window.__eter = { V, nLo, nHi, get fps() { return fpsNow; }, lv, setSplit, setMode, renderer, get dpr() { return dpr; } };
+</script>
+</body>
+</html>
