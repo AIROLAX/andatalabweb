@@ -258,7 +258,7 @@
       card.innerHTML =
         '<div class="work-media' + mediaCls + '" style="background:' + GRAD[i % 4] + '">' + mediaInner + '</div>' +
         '<div class="work-body">' +
-          '<span class="ds-label" style="color:var(--ink-3);font-size:10.5px">' + w.client + '</span>' +
+          '<div class="work-meta"><span class="work-cat">' + w.client + '</span><span class="work-n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span></div>' +
           '<h3>' + w.t + '</h3>' +
           '<p>' + w.outcome + '</p>' +
         '</div>';

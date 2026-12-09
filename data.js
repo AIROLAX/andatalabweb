@@ -87,6 +87,17 @@
     { id: 'santander', video: 'conjunto-santander-yoga/media/hero.mp4', poster: 'conjunto-santander-yoga/img/hero-poster.jpg', url: 'conjunto-santander-yoga/' },
   ];
 
+  // Display order of the Work grid (ids from WORK_MEDIA). Anything not listed keeps its place at the end.
+  var WORK_ORDER = ['museo', 'santander', 'ohm', 'bio', 'part', 'rtg', 'vr', 'touch', 'wavey', 'umbral', 'wavey-runway', 'ajijic', 'tollan'];
+  function orderWork(list) {
+    var out = [];
+    WORK_ORDER.forEach(function (id) {
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) out.push(list[i]);
+    });
+    list.forEach(function (w) { if (out.indexOf(w) < 0) out.push(w); });
+    return out;
+  }
+
   function merge(mediaArr, textArr) {
     return mediaArr.map(function (m, i) {
       var t = textArr[i] || {};
@@ -139,7 +150,7 @@
       { n: '05', t: 'Virtual Reality & VR Development', d: 'Hand-tracked VR and mixed reality for training, product launches and events — people learn by doing, inside the experience.', get: 'Meta Quest apps · 3D & interaction · voice & sound · <a href="vr-development/">See Farmapiel VR →</a>', video: VR_SVC.video, poster: VR_SVC.poster },
     ],
     servicesAccent: { h: 'Not sure where it fits?', p: "Bring us the space and the ambition. We'll shape the rest.", btn: 'Book a call →' },
-    work: merge(WORK_MEDIA, [
+    work: orderWork(merge(WORK_MEDIA, [
       { t: 'Biointerface',          client: 'Interactive Art Installation · Mexico City', outcome: 'Sensor-driven interactive system — real-time biometric data translated into living digital art.' },
       { t: 'Ohm Sound Laser Sculpture', client: 'Immersive Laser Installation',            outcome: 'A circular chamber of laser light, spatial sound and projection — a full-room audiovisual sculpture experienced in the round.' },
       { t: 'Whispers of the Lake',   client: 'Architectural Projection Mapping · Chapala, Mexico', outcome: 'Site-specific 3D projection mapping on a historic facade — TouchDesigner playback, spatial audio and on-site calibration.' },
@@ -153,7 +164,7 @@
       { t: 'Museo Descubre',         client: 'Interactive Museum Exhibits · Aguascalientes',        outcome: 'Museum exhibit design with sensor-driven walls and motion-tracked rooms.' },
       { t: 'Volumetric TouchScreen', client: 'Interactive Display · Mexico City',         outcome: 'A spatial, touch-driven narrative on a volumetric display.' },
       { t: 'Conjunto Santander × Asana Yoga', client: 'Immersive Yoga Experience · Guadalajara', outcome: 'A generative light column and projected canopy that turned a theater into a sold-out immersive yoga class.' },
-    ]),
+    ])),
     process: [
       { n: '01', t: 'Concept', d: 'We start with the space, the audience and the story — then design the experience around them.', img: PROCESS_IMG[0] },
       { n: '02', t: 'Prototype', d: 'Real-time tests and visual studies so you see the idea moving before we build at scale.', img: PROCESS_IMG[1] },
@@ -204,7 +215,7 @@
       { n: '05', t: 'Realidad Virtual y Desarrollo VR', d: 'VR y realidad mixta con seguimiento de manos para capacitación, lanzamientos y eventos — la gente aprende haciendo, dentro de la experiencia.', get: 'Apps para Meta Quest · 3D e interacción · voz y sonido · <a href="vr-development/">Ver Farmapiel VR →</a>', video: VR_SVC.video, poster: VR_SVC.poster },
     ],
     servicesAccent: { h: '¿No sabes dónde encaja?', p: 'Tráenos el espacio y la ambición. Nosotros damos forma al resto.', btn: 'Agenda una llamada →' },
-    work: merge(WORK_MEDIA, [
+    work: orderWork(merge(WORK_MEDIA, [
       { t: 'Biointerfaz',                   client: 'Instalación de arte interactivo · Ciudad de México', outcome: 'Sistema interactivo con sensores — datos biométricos en tiempo real traducidos en arte digital vivo.' },
       { t: 'Ohm Sound Laser Sculpture',     client: 'Instalación Láser Inmersiva',                       outcome: 'Una cámara circular de luz láser, sonido espacial y proyección — una escultura audiovisual de sala completa vivida desde adentro.' },
       { t: 'Whispers of the Lake',          client: 'Videomapping arquitectónico · Chapala, México', outcome: 'Projection mapping 3D de sitio específico sobre una fachada histórica — reproducción en TouchDesigner, audio espacial y calibración en sitio.' },
@@ -218,7 +229,7 @@
       { t: 'Museo Descubre',                client: 'Exhibiciones interactivas de museo · Aguascalientes',                outcome: 'Diseño de exhibiciones con muros de sensores y salas con seguimiento de movimiento.' },
       { t: 'Pantalla Táctil Volumétrica',   client: 'Pantalla Interactiva · Ciudad de México',           outcome: 'Una narrativa espacial y táctil en una pantalla volumétrica.' },
       { t: 'Conjunto Santander × Asana Yoga', client: 'Experiencia de yoga inmersiva · Guadalajara', outcome: 'Una columna de luz generativa y un canopy proyectado que convirtieron un teatro en una clase de yoga inmersiva sold out.' },
-    ]),
+    ])),
     process: [
       { n: '01', t: 'Concepto', d: 'Partimos del espacio, la audiencia y la historia — y diseñamos la experiencia en torno a ellos.', img: PROCESS_IMG[0] },
       { n: '02', t: 'Prototipo', d: 'Pruebas en tiempo real y estudios visuales para que veas la idea en movimiento antes de construir a escala.', img: PROCESS_IMG[1] },
