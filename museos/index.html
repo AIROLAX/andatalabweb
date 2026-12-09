@@ -116,6 +116,19 @@
   .more{ display:inline-flex; margin-top:26px; font-size:14px; font-weight:600; padding:12px 20px; border-radius:999px; border:1px solid rgba(255,255,255,.25); transition:background .3s, color .3s; }
   .more:hover{ background:#fff; color:#111; }
 
+  .mwrap{ margin-top:clamp(70px,12vh,140px); scroll-margin-top:90px; }
+  .mlist{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin-top:clamp(30px,4vw,48px); }
+  .mc{ display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:#0b0b0f; border:1px solid rgba(255,255,255,.1); transition:border-color .4s, transform .5s var(--ease); }
+  .mc:hover{ border-color:rgba(255,255,255,.35); transform:translateY(-3px); }
+  .mp{ position:relative; aspect-ratio:16/10; overflow:hidden; background:#111; }
+  .mp img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .mb{ padding:18px 20px 22px; display:flex; flex-direction:column; gap:5px; }
+  .mb em{ font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#9fc2ff; }
+  .mb em.live{ color:#56e0a8; }
+  .mb b{ font-size:clamp(1.25rem,1.7vw,1.5rem); font-weight:800; letter-spacing:-.035em; line-height:1.1; }
+  .mb span{ font-size:13.5px; color:rgba(255,255,255,.62); }
+  .mb i{ font-style:normal; font-size:13.5px; font-weight:600; margin-top:10px; }
+  @media (max-width:860px){ .mlist{ grid-template-columns:1fr; } }
   .ch--end .panel{ align-items:center; }
   .ch--end .btn{ pointer-events:auto; display:inline-flex; gap:8px; margin-top:26px; font-size:15px; font-weight:600; padding:15px 28px; border-radius:999px; background:#fff; color:#111; transition:transform .25s, box-shadow .25s; }
   .ch--end .btn:hover{ transform:translateY(-2px); box-shadow:0 14px 40px rgba(127,178,255,.35); }
@@ -202,6 +215,7 @@
   <a class="brand" href="../" aria-label="Andata Lab"><img src="../Imagenes/logo-mark.png" alt="">Andata&nbsp;Lab*</a>
   <nav class="nav-links">
     <a href="../#work" data-en="Work">Proyectos</a>
+    <a href="#nuestros-museos" data-en="Our museums">Nuestros museos</a>
     <a href="descubre/" data-en="Full case (ES)">Caso completo</a>
     <button class="lang" id="lang" type="button" aria-label="Switch language / Cambiar idioma"><span data-l="en">EN</span><i>/</i><span data-l="es">ES</span></button>
     <a class="cta" href="mailto:argel@andatalab.com?subject=Proyecto%20de%20museo" data-en-href="mailto:argel@andatalab.com?subject=Museum%20project" data-en="Contact">Escríbenos</a>
@@ -334,6 +348,28 @@
       </dl>
       <a class="more" href="descubre/" data-en="See the full case (in Spanish) →">Ver el caso completo →</a>
     </div>
+    <div class="wrap mwrap" id="nuestros-museos">
+      <div class="num"><span data-en="MUSEUMS">MUSEOS</span><i></i><span data-en="Built and proposed">Hechos y propuestos</span></div>
+      <h2 data-en="Our museums.">Nuestros museos.</h2>
+      <div class="mlist">
+        <a class="mc" href="descubre/">
+          <div class="mp"><img src="media/og-descubre.jpg" width="1200" height="630" alt="" loading="lazy"></div>
+          <div class="mb"><em class="live" data-en="Open to the public · 2019–2020">En sala · 2019–2020</em><b>Museo Descubre</b><span data-en="Aguascalientes, Mexico">Aguascalientes, México</span><i data-en="See the case →">Ver el caso →</i></div>
+        </a>
+        <a class="mc" href="../salamastache/">
+          <div class="mp"><img src="../Imagenes/tollan-inmersivo-poster.webp" alt="" loading="lazy"></div>
+          <div class="mb"><em data-en="Proposal">Propuesta</em><b>Tollan Inmersivo</b><span data-en="Sala Guadalupe Mastache · Tula, Hidalgo">Sala Guadalupe Mastache · Tula, Hidalgo</span><i data-en="See the project →">Ver el proyecto →</i></div>
+        </a>
+        <a class="mc" href="casa-del-jade/">
+          <div class="mp"><img src="media/jade/s0.webp" width="1920" height="1080" alt="" loading="lazy"></div>
+          <div class="mb"><em data-en="Proposal">Propuesta</em><b>Casa del Jade</b><span data-en="JADE · from the Earth to your hands">JADE · de la Tierra a tus manos</span><i data-en="See the proposal →">Ver la propuesta →</i></div>
+        </a>
+        <a class="mc" href="grupo-herdez/">
+          <div class="mp"><img src="media/herdez/card-salas.jpg" width="790" height="490" alt="" loading="lazy"></div>
+          <div class="mb"><em data-en="Independent proposal">Propuesta independiente</em><b>Museo Duque de Herdez</b><span data-en="Five new rooms, all digital">Cinco salas nuevas, todo digital</span><i data-en="See the proposal →">Ver la propuesta →</i></div>
+        </a>
+      </div>
+    </div>
   </section>
 
   <section class="ch ch--end" data-shot="9"><div class="panel"><div>
@@ -356,14 +392,14 @@
   var els=[].slice.call(document.querySelectorAll('[data-en]')), hrefs=[].slice.call(document.querySelectorAll('[data-en-href]'));
   els.forEach(function(el){ el.setAttribute('data-es', el.innerHTML); });
   hrefs.forEach(function(el){ el.setAttribute('data-es-href', el.getAttribute('href')); });
-  function pick(){ return new URLSearchParams(location.search).get('lang')==='es' ? 'es' : 'en'; }
+  function pick(){ var q=new URLSearchParams(location.search).get('lang'); if(q==='es'||q==='en') return q; try{ if(localStorage.getItem('andata_lang')==='es') return 'es'; }catch(e){} return 'en'; }
   function set(l, save){ document.documentElement.lang=l;
     els.forEach(function(el){ el.innerHTML = el.getAttribute(l==='en'?'data-en':'data-es'); });
     hrefs.forEach(function(el){ el.setAttribute('href', el.getAttribute(l==='en'?'data-en-href':'data-es-href')); });
     document.title=T[l].title; var m=document.querySelector('meta[name=description]'); if(m) m.setAttribute('content',T[l].desc);
     var lt=document.getElementById('loadTxt'); if(lt) lt.textContent=T[l].load;
     [].forEach.call(document.querySelectorAll('#lang [data-l]'), function(s){ s.classList.toggle('on', s.getAttribute('data-l')===l); });
-    if(save){ var u=new URL(location.href); if(l==='es') u.searchParams.set('lang','es'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); }
+    if(save){ try{ localStorage.setItem('andata_lang', l); }catch(e){} var u=new URL(location.href); if(l==='es') u.searchParams.set('lang','es'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); }
     if(window.__onLang) window.__onLang(l); }
   window.__lang=function(){ return document.documentElement.lang==='en'?'en':'es'; };
   set(pick(), false);

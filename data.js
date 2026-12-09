@@ -102,7 +102,7 @@
     ui: {
       doc_title: 'ANDATA LAB | Immersive Experiences & Projection Mapping',
       meta_desc: 'ANDATA LAB is an experiential technology studio in Mexico. Immersive experiences, projection mapping, interactive installations, VR experiences and real-time audiovisual systems — worldwide.',
-      nav_work: 'Work', nav_process: 'Process', nav_dome: 'Dome Studio', nav_hosp: 'Hospitality',
+      nav_work: 'Work', nav_process: 'Process', nav_dome: 'Dome Studio', nav_hosp: 'Hospitality', nav_museums: 'Museums', nav_spaces: 'Spaces',
       cta_start: 'Start a project',
       hero_h1a: 'Immersive Experiences,', hero_h1b: 'Engineered.',
       hero_sub: 'Projection mapping, interactive installations, virtual reality, real-time 3D and immersive audiovisual systems for brands, museums, hospitality and cultural spaces.',
@@ -167,7 +167,7 @@
     ui: {
       doc_title: 'ANDATA LAB | Experiencias inmersivas y projection mapping',
       meta_desc: 'ANDATA LAB es un estudio de tecnología experiencial en México. Experiencias inmersivas, projection mapping, instalaciones interactivas, realidad virtual y sistemas audiovisuales en tiempo real.',
-      nav_work: 'Proyectos', nav_process: 'Proceso', nav_dome: 'Dome Studio', nav_hosp: 'Hospitality',
+      nav_work: 'Proyectos', nav_process: 'Proceso', nav_dome: 'Dome Studio', nav_hosp: 'Hospitality', nav_museums: 'Museos', nav_spaces: 'Espacios',
       cta_start: 'Inicia un proyecto',
       hero_h1a: 'Experiencias inmersivas,', hero_h1b: 'con ingeniería.',
       hero_sub: 'Projection mapping, instalaciones interactivas, realidad virtual, 3D en tiempo real y sistemas audiovisuales inmersivos para marcas, museos, hospitality y espacios culturales.',
