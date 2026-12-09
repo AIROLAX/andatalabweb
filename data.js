@@ -88,7 +88,7 @@
   ];
 
   // Display order of the Work grid (ids from WORK_MEDIA). Anything not listed keeps its place at the end.
-  var WORK_ORDER = ['museo', 'santander', 'ohm', 'bio', 'part', 'rtg', 'vr', 'touch', 'wavey', 'umbral', 'wavey-runway', 'ajijic', 'tollan'];
+  var WORK_ORDER = ['museo', 'bio', 'ohm', 'santander', 'part', 'rtg', 'vr', 'touch', 'wavey', 'umbral', 'wavey-runway', 'ajijic', 'tollan'];
   function orderWork(list) {
     var out = [];
     WORK_ORDER.forEach(function (id) {
