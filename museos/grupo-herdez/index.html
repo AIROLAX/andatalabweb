@@ -458,6 +458,33 @@
   footer a{ text-decoration:underline; text-underline-offset:2px; }
   @media (max-width:860px){ footer .cols{ grid-template-columns:1fr; } }
   @media (prefers-reduced-motion:reduce){ .live i,.arc-line i,.vu u{ animation:none; } html{ scroll-behavior:auto; } }
+  /* v14 · menos texto, más vista */
+  body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  input,textarea{ -webkit-user-select:auto; user-select:auto; }
+  #sc-arc{ gap:2px; padding:4px; }
+  #sc-arc button{ padding:6px 11px; font-size:11.5px; gap:6px; }
+  #sc-arc button:not(.on) span{ display:none; }
+  #sc-arc button i{ font-size:10.5px; letter-spacing:0; opacity:.85; }
+  #sc-tags button{ font-size:10.5px; padding:3px 10px 3px 4px; gap:6px; }
+  #sc-tags button b{ display:none; }
+  #sc-tags button span{ color:rgba(255,255,255,.88); }
+  #sc-tags button i{ width:16px; height:16px; font-size:8.5px; }
+  #sc-panel h3{ font-size:clamp(1.8rem,2.8vw,2.6rem); }
+  #sc-panel .q + .q,#sc-panel .hoy,#sc-panel .q b{ display:none; }
+  #sc-what{ display:none; }
+  #sc-read{ min-height:0; margin-top:12px; padding-top:10px; font-size:12px; }
+  .pzv{ grid-template-columns:1fr; gap:12px; }
+  .pzl{ display:flex; flex-wrap:wrap; gap:6px; }
+  .pzl li{ flex:none; }
+  .pzl button{ width:auto; display:flex; gap:8px; align-items:center; padding:5px 14px 5px 5px; border-radius:999px; }
+  .pzl button i{ width:24px; height:24px; font-size:11px; }
+  .pzl small,.pzl em{ display:none; }
+  .pzl b{ font-size:.85rem; font-weight:600; margin:0; }
+  .sv-cap{ grid-template-columns:auto 1fr; align-items:center; margin-top:16px; }
+  .sv-cap h3{ margin:2px 0 10px; }
+  .sv-cap .q{ margin:0; font-size:.98rem; max-width:560px; } .sv-cap .q b,.sv-cap .q + .q{ display:none; }
+  @media (min-width:861px){ .sv{ aspect-ratio:2/1; } }
+  @media (max-width:860px){ .pzl{ flex-wrap:nowrap; } .pzl button:not(.on){ padding:5px; } .pzl button:not(.on) b{ display:none; } .sv-cap{ grid-template-columns:1fr; } }
 </style>
 <script src="/analytics.js" defer></script>
 </head>
@@ -496,7 +523,7 @@
       <p class="sub">Un museo interactivo: cinco salas donde el visitante toca, se mueve y juega.</p>
       <a class="hero-go" href="#piezas">Ver las 5 salas <span>↓</span></a>
     </div>
-    <div class="hero-hud hudline"><span class="live"><i></i><span id="hero-cap"></span></span><span>Render 3D en vivo</span></div>
+    <div class="hero-hud hudline"><span class="live"><i></i><span id="hero-cap"></span></span><span>Propuesta · render 3D en vivo</span></div>
     <div class="indep"><i></i>Propuesta independiente. No es un sitio oficial de Grupo Herdez ni de Fundación Herdez.</div>
   </section>
 
@@ -507,7 +534,7 @@
         <ol id="sc-arc"></ol>
         <div id="sc-panel"></div>
         <div id="sc-ui">
-          <span class="live"><i></i>Maqueta 3D · en vivo</span>
+          <span class="live"><i></i>Propuesta · maqueta 3D en vivo</span>
           <small class="lbl">Qué se instala</small>
           <div id="sc-tech"></div>
           <small class="lbl">Lo que se proyecta</small>
@@ -525,7 +552,7 @@
     <div class="wrap">
       <div class="num">01<i></i>La propuesta</div>
       <h2>Cinco salas nuevas. Todo digital.</h2>
-      <p class="lead">Así se ve el museo terminado: proyección de muro a muro, mesas interactivas, pantallas táctiles y cámaras que leen el cuerpo. Cada sala es un render 3D que corre aquí mismo. Elige una y muévete dentro.</p>
+      <p class="lead">Así se vería el museo terminado. Elige una sala y muévete dentro.</p>
       <div class="pzv">
         <ol class="pzl" id="sv-tabs">
           <li><button class="on" data-s="0"><i>1</i><span><small>Sala 1</small><b>Muro de partículas</b><em>Cámara de profundidad + partículas</em></span></button></li>
@@ -539,7 +566,7 @@
             <canvas id="sv-gl" aria-label="Render 3D en vivo de la sala elegida, con visitantes, proyecciones y equipo"></canvas>
             <div id="sv-labs" aria-hidden="true"></div>
             <i class="wmk" aria-hidden="true"></i>
-            <span class="live sv-live"><i></i>Render 3D · en vivo</span>
+            <span class="live sv-live"><i></i>Propuesta · render 3D en vivo</span>
             <span class="sv-read" id="sv-read"></span>
             <span class="sv-hint" id="sv-hint"></span>
           </div>
@@ -549,7 +576,7 @@
           </div>
         </div>
       </div>
-      <div class="keep3"><span><b>Se conserva</b>El edificio histórico. Nada se perfora ni se pinta: todo es luz, pantallas y equipo que se puede retirar.</span><span><b>Se renueva</b>La museografía completa: cinco salas nuevas, hechas de proyección, pantallas táctiles, sensores y datos.</span><span><b>Se gana</b>Un museo que cambia cada temporada, visitantes que participan y cifras de cada visita.</span></div>
+      <div class="keep3"><span><b>Se conserva</b>El edificio histórico: nada se perfora ni se pinta.</span><span><b>Se renueva</b>La museografía completa: cinco salas digitales.</span><span><b>Se gana</b>Un museo que cambia cada temporada y mide cada visita.</span></div>
       <p class="fine">Los renders son ilustrativos: las medidas, el número de equipos y los contenidos se definen en la Fase 1, con el levantamiento del edificio y el acervo.</p>
     </div>
   </section>
@@ -562,13 +589,13 @@
       <p class="lead">Tres pruebas de lo que instalamos. Todo corre en vivo en esta página, como correría en la sala.</p>
 
       <div class="demo">
-        <div class="demo-h"><i>1</i><div><h3>Sensores que leen el cuerpo</h3><p>Una cámara de profundidad sigue al visitante, sin pantallas ni controles. Mueve el cursor: es tu mano, y las partículas del muro responden. Prueba círculos, un vaivén o un trazo largo.</p></div></div>
+        <div class="demo-h"><i>1</i><div><h3>Sensores que leen el cuerpo</h3><p>Una cámara de profundidad sigue al visitante, sin controles. Mueve el cursor: es tu mano.</p></div></div>
         <div class="cvw"><canvas id="cuerpo" aria-label="Una persona frente a un muro de partículas: su mano sigue el cursor y el sistema reconoce los gestos de moler, mezclar y abrir"></canvas><i class="wmk" aria-hidden="true"></i></div>
         <div class="tags"><span>Cámara de profundidad</span><span>Seguimiento de cuerpo y manos</span><span>Partículas en tiempo real</span><span>No guarda rostros</span></div>
       </div>
 
       <div class="demo">
-        <div class="demo-h"><i>2</i><div><h3>Imagen generada en vivo, no video</h3><p>Este muro de azulejos no es un archivo: se dibuja en este momento. Por eso puede cambiar con la hora, la temporada y la gente. Mueve los controles.</p></div></div>
+        <div class="demo-h"><i>2</i><div><h3>Imagen generada en vivo, no video</h3><p>Este muro no es un video: se dibuja en este momento y cambia con la hora, la temporada y la gente.</p></div></div>
         <div class="study">
           <div class="st-view"><canvas id="vivo" aria-label="Muro de azulejos generado en tiempo real, según la hora, la temporada y la gente"></canvas><i class="wmk" aria-hidden="true"></i><span class="st-read" id="vv-read"></span></div>
           <div class="st-txt">
@@ -580,7 +607,7 @@
       </div>
 
       <div class="demo">
-        <div class="demo-h"><i>3</i><div><h3>Datos de la visita y boleto con QR</h3><p>Esta página ya te leyó: sabe cuánto tiempo pasaste en cada parte y qué tocaste. En el museo lo hacen los sensores y un boleto con QR que une toda la visita, sin identificar a nadie.</p></div></div>
+        <div class="demo-h"><i>3</i><div><h3>Datos de la visita y boleto con QR</h3><p>Esta página ya midió tu visita. En el museo lo hace un boleto con QR, sin identificar a nadie.</p></div></div>
         <div class="tkw">
           <div class="hud" id="hud">
             <div class="hud-top"><span class="live"><i></i>En vivo</span><span>Tiempo en la página<b id="hud-t">0:00</b></span><span>Lo más visto<b id="hud-m">Recorrido</b></span></div>
@@ -706,7 +733,7 @@
   </div>
 </footer>
 
-<script type="module" src="./herdez.js?v=13"></script>
-<script type="module" src="./salas.js?v=13"></script>
+<script type="module" src="./herdez.js?v=14"></script>
+<script type="module" src="./salas.js?v=14"></script>
 </body>
 </html>

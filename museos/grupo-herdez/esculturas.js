@@ -6,6 +6,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { figures } from './figura.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -317,7 +318,6 @@ const POS = [[-7.1, 0], [0, 0], [7.1, 0], [0, LV], [0, LV * 2]];
 const shellMat = new THREE.MeshStandardMaterial({ color: '#101018', roughness: .72, metalness: .15 });
 const projMat = new THREE.MeshStandardMaterial({ color: '#2b2d38', roughness: .4, metalness: .6 });
 const plinthMat = new THREE.MeshStandardMaterial({ color: '#0c0d12', roughness: .5, metalness: .4 });
-const personMat = new THREE.MeshStandardMaterial({ color: '#2a2c37', roughness: .85 });
 
 /* lo que se proyecta en el muro de cada espacio */
 const WALL_FRAG = `uniform float uT,uOn,uMode; uniform vec3 uCol; varying vec2 vUv;
@@ -355,10 +355,8 @@ function wallMat(mode, col, sky) {
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: WALL_FRAG,
     transparent: !!sky, blending: sky ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: !sky, toneMapped: false });
 }
-function person(x, z, ry, k) {
-  const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CapsuleGeometry(.19, .8, 4, 12), personMat), hd = new THREE.Mesh(new THREE.SphereGeometry(.135, 14, 10), personMat);
-  b.position.y = .82; b.scale.z = .7; hd.position.y = 1.6; g.add(b, hd); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(k); return g;
-}
+const figure = figures('#a9bcff', .38);
+function person(x, z, ry, k) { const g = figure(1.7 * k); g.position.set(x, 0, z); g.rotation.y = ry; return g; }
 function makeRoom(i) {
   const col = i === 4 ? '#cfd9ff' : ACTS[i].col, open = i === 4, g = new THREE.Group(); g.position.set(POS[i][0], POS[i][1], 0);
   const add = m => (g.add(m), m);

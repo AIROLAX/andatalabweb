@@ -677,5 +677,5 @@ requestAnimationFrame(loop);
 /* esculturas 3D: se cargan aparte; si three.js o WebGL fallan, la página sigue con la lista de actos */
 if ($('#sc-gl') && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })()) {
   document.body.classList.add('try-3d');
-  import('./esculturas.js?v=12').then(m => { if (!m.start()) throw new Error('sin escenario'); }).catch(e => { console.error(e); document.body.classList.remove('has-3d', 'try-3d'); });
+  import('./esculturas.js?v=13').then(m => { if (!m.start()) throw new Error('sin escenario'); }).catch(e => { console.error(e); document.body.classList.remove('has-3d', 'try-3d'); });
 }

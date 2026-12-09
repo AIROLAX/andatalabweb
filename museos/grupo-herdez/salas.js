@@ -5,6 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { figures } from './figura.js?v=2';
 
 const $ = (s, r = document) => r.querySelector(s);
 const TOUCH = matchMedia('(hover:none)').matches;
@@ -145,20 +146,9 @@ function boot(cfg) {
 
   const RW = 12, RH = 4.6, RD = 8;
   const dark = new THREE.MeshStandardMaterial({ color: '#0b0c12', roughness: .85 });
-  const pmat = new THREE.MeshStandardMaterial({ color: '#2a2d3b', roughness: .55 });
   const metal = new THREE.MeshStandardMaterial({ color: '#23252e', roughness: .4, metalness: .6 });
   const lens = new THREE.MeshBasicMaterial({ color: '#ffffff' });
-  const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 4, 10);
-  function person(h = 1.7) {
-    const g = new THREE.Group(), add = (geo, x, y, sz = 1) => { const m = new THREE.Mesh(geo, pmat); m.position.set(x, y, 0); m.scale.z = sz; g.add(m); return m; };
-    add(cap(.17, .42), 0, 1.18, .62); add(cap(.16, .1), 0, .9, .65);
-    const head = add(new THREE.SphereGeometry(.115, 16, 12), 0, 1.61); head.scale.y = 1.15;
-    add(cap(.075, .72), -.09, .43); add(cap(.075, .72), .09, .43);
-    const arm = x => { const p = new THREE.Group(); p.position.set(x, 1.42, 0); const u = new THREE.Mesh(cap(.05, .52), pmat); u.position.y = -.31; p.add(u); g.add(p); return p; };
-    const aL = arm(-.25), aR = arm(.25); aL.rotation.z = -.12; aR.rotation.z = .12;
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(.42, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .55, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .03; sh.renderOrder = 4; g.add(sh);
-    g.scale.setScalar(h / 1.7); g.userData = { aL, aR, head }; return g;
-  }
+  const person = figures('#a9bcff', .4);
   const put = (g, x, z, ry = 0, h = 1.7) => { const p = person(h); p.position.set(x, 0, z); p.rotation.y = ry; g.add(p); return p; };
   function shell(g, { floorOp = .8, walls = true } = {}) {
     const f = new THREE.Mesh(new THREE.PlaneGeometry(RW + 8, RD + 10), new THREE.MeshStandardMaterial({ color: '#0a0b11', roughness: .78, metalness: 0, transparent: floorOp < 1, opacity: floorOp }));
